@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" data-palette="classic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Школа №15 · Нижнекамск</title>
+<meta name="description" content="МБОУ «Средняя школа №15 с углублённым изучением отдельных предметов» г. Нижнекамска. Педагоги, документы, ученику, контакты.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6690'/%3E%3Ctext x='32' y='44' font-size='28' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E15%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ================= ПАЛИТРА + ГРАДИЕНТЫ ================= */
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --card2:#f2f5f8;
+  --text:#22303f; --muted:#6b7a8c; --line:#e4e9ef;
+  --acc:#2f6690; --acc2:#4a89b8; --acc-h:#27567b; --soft:#edf3f8;
+  --gold:#9a7b2d; --goldbg:#f7f1e3; --green:#3e7a52; --greenbg:#ecf4ee;
+  --grad:linear-gradient(135deg,var(--acc),var(--acc2));
+  --sh:0 1px 6px rgba(34,48,63,.05); --sh2:0 10px 28px rgba(34,48,63,.12);
+  --r:14px; --hh:64px;
+}
+[data-theme="dark"]{
+  --bg:#101720; --card:#17202b; --card2:#1c2733;
+  --text:#dde6ef; --muted:#8fa1b3; --line:#263241;
+  --acc:#6ea8d8; --acc2:#8fc3e8; --acc-h:#8bbde6; --soft:#1d2a38;
+  --gold:#cdb26a; --goldbg:#2a2617; --green:#7fbf95; --greenbg:#1a2a20;
+  --sh:0 1px 6px rgba(0,0,0,.3); --sh2:0 10px 28px rgba(0,0,0,.5);
+}
+/* Экспериментальные палитры (переключаются в секретных настройках) */
+html[data-palette="emerald"]{--acc:#2e7d5b;--acc2:#4ca378;--acc-h:#256a4c;--soft:#ecf5f0}
+html[data-theme="dark"][data-palette="emerald"]{--acc:#6cc39a;--acc2:#8fd8b4;--acc-h:#8fd8b4;--soft:#16281f}
+html[data-palette="warm"]{--acc:#a8623c;--acc2:#c98a5e;--acc-h:#8f5232;--soft:#f7efe8}
+html[data-theme="dark"][data-palette="warm"]{--acc:#d99a6c;--acc2:#e8b98f;--acc-h:#e8b98f;--soft:#2b2016}
+html[data-palette="violet"]{--acc:#6d5aa8;--acc2:#8f7cc9;--acc-h:#5b4a90;--soft:#f0edf7}
+html[data-theme="dark"][data-palette="violet"]{--acc:#a995d6;--acc2:#c3b3e8;--acc-h:#c3b3e8;--soft:#221d33}
+html[data-palette="graphite"]{--acc:#4a5568;--acc2:#718096;--acc-h:#3d4656;--soft:#eef1f4}
+html[data-theme="dark"][data-palette="graphite"]{--acc:#a0aec0;--acc2:#cbd5e0;--acc-h:#cbd5e0;--soft:#232a35}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Golos Text',system-ui,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-top:var(--hh);transition:background .3s,color .3s}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+img{display:block;max-width:100%}
+::selection{background:#2f669033}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.25;font-weight:700}
+.muted{color:var(--muted)}
+.em{filter:grayscale(1);opacity:.65}
+
+/* ================= ШАПКА (лёгкий блюр) ================= */
+header{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:100;background:var(--card);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+@supports (backdrop-filter:blur(1px)){
+  header{background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(7px) saturate(1.05);-webkit-backdrop-filter:blur(7px) saturate(1.05)}
+}
+header.sc{box-shadow:var(--sh)}
+.nav{height:var(--hh);display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;flex-shrink:0;user-select:none;-webkit-user-select:none}
+.brand b{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:800;transition:transform .15s;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 35%,transparent)}
+.brand span{font-size:15px}
+.tabs{display:flex;gap:2px;margin-left:auto}
+.tabs a{padding:8px 13px;border-radius:10px;font-size:14px;font-weight:500;color:var(--muted);transition:.2s;white-space:nowrap}
+.tabs a:hover{color:var(--text);background:var(--card2)}
+.tabs a.on{color:var(--acc);background:var(--soft);font-weight:600}
+.nact{display:flex;gap:8px;align-items:center;margin-left:6px}
+.ibtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;transition:.2s}
+.ibtn:hover{border-color:var(--acc);color:var(--acc)}
+.ibtn svg{width:18px;height:18px}
+#burger{display:none}
+#burger i{display:block;width:17px;height:2px;background:var(--text);border-radius:2px;position:relative;transition:.25s}
+#burger i::before,#burger i::after{content:'';position:absolute;left:0;width:17px;height:2px;background:var(--text);border-radius:2px;transition:.25s}
+#burger i::before{top:-6px}#burger i::after{top:6px}
+#burger.op i{background:transparent}
+#burger.op i::before{top:0;transform:rotate(45deg)}
+#burger.op i::after{top:0;transform:rotate(-45deg)}
+
+/* ================= ВКЛАДКИ ================= */
+.page{display:none}
+.page.on{display:block;animation:pgin .3s ease}
+@keyframes pgin{from{opacity:0;transform:translateY(8px)}}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .45s ease}
+.rv.in{opacity:1;transform:none}
+.phead{padding:40px 0 24px}
+.phead .eye{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--acc);margin-bottom:8px;display:block}
+.phead h1{font-size:clamp(25px,3.2vw,36px);font-weight:800}
+.phead p{color:var(--muted);max-width:660px;margin-top:8px;font-size:15px}
+.subtabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:24px}
+.subtabs button{background:none;border:none;padding:11px 15px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:.2s;border-radius:8px 8px 0 0}
+.subtabs button:hover{color:var(--text)}
+.subtabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+.sub{display:none}
+.sub.on{display:block;animation:pgin .3s ease}
+.pad{padding-bottom:64px}
+
+/* ================= КАРТОЧКИ ================= */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lift{transition:transform .2s,box-shadow .2s}
+.lift:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:11px;padding:11px 20px;font-weight:600;font-size:14px;border:none;transition:.2s}
+.btn.pri{background:var(--grad);color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 30%,transparent)}
+.btn.pri:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn.gh{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.btn.gh:hover{border-color:var(--acc);color:var(--acc)}
+.btn.sm{padding:8px 14px;font-size:13px}
+.badge{display:inline-block;padding:3px 10px;border-radius:8px;font-size:11.5px;font-weight:600;background:var(--soft);color:var(--acc)}
+.badge.g{background:var(--goldbg);color:var(--gold)}
+.badge.gr{background:var(--greenbg);color:var(--green)}
+.badge.n{background:var(--card2);color:var(--muted)}
+
+/* ================= ГЛАВНАЯ ================= */
+.newsfirst{padding:30px 0 0}
+.maxcard{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--r);padding:20px 24px;box-shadow:var(--sh);flex-wrap:wrap}
+.maxlogo{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#0a7cff,#39a0ff);display:grid;place-items:center;color:#fff;flex-shrink:0}
+.maxlogo svg{width:23px;height:23px}
+.maxcard .t{flex:1;min-width:220px}
+.maxcard b{font-size:16px;display:block}
+.maxcard p{font-size:13.5px;color:var(--muted)}
+.hero{padding:38px 0 32px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--soft) 0%,transparent 100%)}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(27px,4vw,42px);font-weight:800;margin:0 0 14px;letter-spacing:-.3px}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:var(--muted);font-size:15.5px;max-width:520px;margin-bottom:24px}
+.hcta{display:flex;gap:12px;flex-wrap:wrap}
+.hphoto{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh2);aspect-ratio:16/9;background:var(--card2)}
+.hphoto img{width:100%;height:100%;object-fit:cover;object-position:center}
+.phold{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px;color:var(--muted)}
+.phold .em{font-size:42px}
+.phold small{font-size:12px;max-width:250px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh);margin:30px 0}
+.stat{padding:20px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:none}
+.stat b{font-size:clamp(23px,3vw,32px);font-weight:800;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--muted);font-weight:500}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:7px;transition:.2s}
+.qcard:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:var(--acc)}
+.qcard .em{font-size:21px}
+.qcard b{font-size:14px}
+.qcard small{color:var(--muted);font-size:12.5px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sh)}
+.feat .em{font-size:22px;display:block;margin-bottom:10px}
+.feat h3{font-size:15px;margin-bottom:6px}
+.feat p{font-size:13.5px;color:var(--muted)}
+.dir{display:flex;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh);margin-top:24px;flex-wrap:wrap}
+.dir .ava{width:88px;height:88px;border-radius:14px;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,var(--soft),var(--card2));display:grid;place-items:center;font-weight:800;color:var(--acc);font-size:23px;position:relative}
+.dir .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dir .t{flex:1;min-width:240px}
+.dir b{font-size:16px}
+.dir .pos{color:var(--acc);font-weight:600;font-size:13.5px;margin-bottom:8px}
+.dir p{font-size:13.5px;color:var(--muted)}
+.sect-t{font-size:19px;font-weight:800;margin:32px 0 14px}
+
+/* ================= О ШКОЛЕ ================= */
+.dl{display:flex;flex-direction:column}
+.dl .row{display:flex;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px;align-items:baseline}
+.dl .row:last-child{border:none}
+.dl .k{color:var(--muted);font-weight:500;min-width:190px;flex-shrink:0}
+.dl .v{font-weight:600}
+.dl .v a{color:var(--acc)}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:13px 17px;font-size:13.5px;color:var(--muted);margin-bottom:18px}
+.note a{color:var(--acc);font-weight:600}
+.lcard{display:flex;gap:15px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.lcard .ava{width:62px;height:62px;border-radius:13px;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,var(--soft),var(--card2));display:grid;place-items:center;font-weight:800;color:var(--acc);font-size:17px;position:relative}
+.lcard .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lcard b{font-size:14.5px;display:block;line-height:1.35}
+.lcard .pos{color:var(--acc);font-size:12.5px;font-weight:600;margin:3px 0 6px}
+.lcard small{color:var(--muted);font-size:12.5px;display:block}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+table.tbl th,table.tbl td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+table.tbl th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.5px}
+.lvl{border-left:4px solid var(--acc)}
+.lvl h3{font-size:16px;margin-bottom:6px}
+.lvl .meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+.lvl ul{list-style:none;font-size:13.5px;display:flex;flex-direction:column;gap:6px}
+.lvl ul a{color:var(--acc);font-weight:600}
+
+/* ================= ПЕДАГОГИ ================= */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;padding:11px 16px 11px 42px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:inherit;font-size:14px;transition:.2s}
+.search input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;color:var(--muted);transition:.2s}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.chip.on{background:var(--grad);border-color:transparent;color:#fff}
+.tcount{font-size:13px;color:var(--muted);margin-bottom:14px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px;box-shadow:var(--sh);display:flex;gap:14px;align-items:flex-start;text-align:left;transition:.2s;width:100%;color:var(--text)}
+.tcard:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:var(--acc)}
+.tava{width:62px;height:62px;border-radius:13px;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,var(--soft),var(--card2));display:grid;place-items:center;font-weight:800;color:var(--acc);font-size:16px;position:relative}
+.tava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tcard b{font-size:14px;display:block;line-height:1.35}
+.tcard .pos{font-size:12.5px;color:var(--muted);margin:4px 0 8px;display:block}
+.tcard .bb{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ================= ДОКУМЕНТЫ ================= */
+.dgroup{margin-bottom:20px}
+.dgroup h3{font-size:16px;margin-bottom:4px}
+.dgroup .gn{font-size:13px;color:var(--muted);margin-bottom:10px}
+.drow{display:flex;align-items:center;gap:13px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.drow:last-child{border:none}
+.drow.ref .nm{color:var(--muted);font-weight:500}
+.fico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:10px;font-weight:800;flex-shrink:0;letter-spacing:.3px}
+.fico.pdf{background:#fdeeee;color:#a94444}
+.fico.doc{background:#e9f1fb;color:#2f6690}
+.fico.xls{background:#ecf4ee;color:#3e7a52}
+.fico.www{background:var(--card2);color:var(--muted)}
+[data-theme="dark"] .fico.pdf{background:#33201f;color:#e08a8a}
+[data-theme="dark"] .fico.doc{background:#1d2a38;color:#8bbde6}
+[data-theme="dark"] .fico.xls{background:#1a2a20;color:#7fbf95}
+.drow .nm{flex:1;font-weight:500}
+.drow .acts{display:flex;gap:8px;flex-shrink:0}
+.lnk{font-size:12.5px;font-weight:600;color:var(--acc);border:1px solid var(--line);border-radius:9px;padding:6px 12px;transition:.2s;white-space:nowrap}
+.lnk:hover{border-color:var(--acc);background:var(--soft)}
+.linklist{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14px}
+.linklist a{color:var(--acc);font-weight:600;display:inline-flex;gap:7px;align-items:center}
+.linklist a:hover{text-decoration:underline}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--sh)}
+.svc .em{font-size:21px;display:block;margin-bottom:9px}
+.svc h3{font-size:15px;margin-bottom:7px}
+.svc p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.kv{font-size:14px;display:flex;flex-direction:column;gap:7px}
+.kv b{color:var(--acc)}
+.addr{background:var(--card2);border-radius:11px;padding:15px 17px;font-size:13.5px;line-height:1.8;margin-bottom:16px}
+
+/* ================= КОНТАКТЫ ================= */
+.crow{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-bottom:1px dashed var(--line)}
+.crow:last-of-type{border:none}
+.cico{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--acc);flex-shrink:0}
+.cico svg{width:19px;height:19px}
+.crow b{font-size:14.5px;display:block}
+.crow small{color:var(--muted);font-size:12.5px;display:block}
+.cpy{margin-left:auto;background:none;border:1px solid var(--line);border-radius:10px;width:34px;height:34px;display:grid;place-items:center;color:var(--muted);transition:.2s;flex-shrink:0}
+.cpy:hover{color:var(--acc);border-color:var(--acc)}
+.cpy svg{width:15px;height:15px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);min-height:400px;position:relative;background:var(--card)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map .btn{position:absolute;left:14px;bottom:14px;z-index:2}
+
+/* ================= ПОДВАЛ / МОДАЛКИ / ТОСТ ================= */
+footer{border-top:1px solid var(--line);background:var(--card);padding:40px 0 24px;margin-top:46px}
+.fgrid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:26px}
+.fcol{max-width:330px}
+.fcol p{font-size:12.5px;color:var(--muted);margin-top:10px}
+.fcol h4{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:12px}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;font-weight:500}
+.fcol ul a:hover{color:var(--acc)}
+.fbot{border-top:1px dashed var(--line);padding-top:16px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#modal,#settings{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px}
+#modal.op,#settings.op{display:flex}
+.mbg{position:absolute;inset:0;background:rgba(16,23,32,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fd .25s}
+@keyframes fd{from{opacity:0}}
+.mcard{position:relative;background:var(--card);border-radius:18px;max-width:660px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:var(--sh2);border:1px solid var(--line);animation:pp .3s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes pp{from{opacity:0;transform:translateY(22px) scale(.97)}}
+.mx{position:sticky;top:0;display:flex;justify-content:flex-end;padding:12px 12px 0;z-index:3}
+.mx button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;transition:.2s}
+.mx button:hover{color:var(--acc);border-color:var(--acc);transform:rotate(90deg)}
+.mbody{padding:0 30px 30px;margin-top:-26px}
+.mtop{display:flex;gap:18px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.mtop .tava{width:94px;height:94px;border-radius:16px;font-size:25px}
+.mtop h3{font-size:20px}
+.mtop .pos{color:var(--acc);font-weight:600;font-size:13.5px;margin-top:4px}
+.msec{margin-top:18px}
+.msec h4{font-size:12.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px}
+.mrow{display:flex;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.mrow:last-child{border:none}
+.mrow .k{color:var(--muted);min-width:170px;flex-shrink:0}
+.mrow .v{font-weight:600}
+.pkitem{background:var(--card2);border-radius:11px;padding:12px 15px;font-size:13px;margin-bottom:9px}
+.pkitem b{color:var(--acc)}
+.pkitem small{color:var(--muted);display:block;margin-top:3px}
+.awlist{list-style:none;font-size:13.5px;display:flex;flex-direction:column;gap:7px;max-height:230px;overflow-y:auto;padding-right:6px}
+.awlist li{padding-left:20px;position:relative}
+.awlist li::before{content:'★';position:absolute;left:0;color:var(--gold);font-size:11px;top:2px}
+/* Настройки */
+.pals{display:flex;gap:14px;flex-wrap:wrap}
+.pal{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;font-size:12px;font-weight:600;color:var(--muted);transition:.2s}
+.pal i{width:46px;height:46px;border-radius:50%;display:block;border:3px solid var(--line);transition:.2s}
+.pal:hover i{transform:scale(1.08)}
+.pal.on{color:var(--text)}
+.pal.on i{border-color:var(--text);box-shadow:0 0 0 3px var(--soft)}
+.chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px;margin-top:12px}
+.chk .it{aspect-ratio:1;border-radius:9px;overflow:hidden;background:var(--card2)}
+.chk .it img{width:100%;height:100%;object-fit:cover}
+.chk .it.bad{display:grid;place-items:center;background:#fdeeee;color:#a94444;font-size:11px;font-weight:700}
+[data-theme="dark"] .chk .it.bad{background:#33201f;color:#e08a8a}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,70px);z-index:300;background:var(--text);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:600;font-size:13.5px;box-shadow:var(--sh2);transition:.35s cubic-bezier(.2,.9,.3,1.15);opacity:0;pointer-events:none}
+#toast.sh{transform:translate(-50%,0);opacity:1}
+
+/* ================= АДАПТИВ ================= */
+@media(max-width:1020px){
+  .grid3,.tgrid{grid-template-columns:repeat(2,1fr)}
+  .quick{grid-template-columns:repeat(2,1fr)}
+  .hgrid{grid-template-columns:1fr;gap:30px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media(max-width:760px){
+  .tabs{position:fixed;top:var(--hh);left:0;right:0;flex-direction:column;background:var(--card);border-bottom:1px solid var(--line);padding:14px 20px 20px;gap:4px;transform:translateY(-130%);transition:.3s;box-shadow:var(--sh2);margin:0}
+  .tabs.op{transform:none}
+  .tabs a{padding:12px 14px;font-size:15px}
+  #burger{display:grid}
+  .nact{margin-left:auto}
+  .grid2,.grid3,.tgrid,.quick{grid-template-columns:1fr}
+  .dl .row{flex-direction:column;gap:2px}
+  .mrow{flex-direction:column;gap:2px}
+  .drow{flex-wrap:wrap}
+  .drow .acts{width:100%;justify-content:flex-end}
+  .phead{padding:30px 0 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= ШАПКА ================= -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#/home" id="logo" title="Школа №15"><b>15</b><span>Школа №15</span></a>
+    <nav class="tabs" id="tabs">
+      <a href="#/home" data-r="home">Главная</a>
+      <a href="#/about" data-r="about">О школе</a>
+      <a href="#/teachers" data-r="teachers">Педагоги</a>
+      <a href="#/docs" data-r="docs">Документы</a>
+      <a href="#/students" data-r="students">Ученику</a>
+      <a href="#/staff" data-r="staff">Учителю</a>
+      <a href="#/contacts" data-r="contacts">Контакты</a>
+    </nav>
+    <div class="nact">
+      <button class="ibtn" id="themeBtn" title="Сменить тему">
+        <svg id="iMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        <svg id="iSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="ibtn" id="burger" aria-label="Меню"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= ГЛАВНАЯ ================= -->
+<section class="page" id="p-home">
+  <div class="wrap newsfirst">
+    <div class="maxcard rv">
+      <span class="maxlogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l2-4.9a8.4 8.4 0 1 1 16-4.6z"/></svg></span>
+      <div class="t"><b>Новости школы</b><p>Все новости, события и объявления публикуются в официальном канале школы в мессенджере MAX.</p></div>
+      <a class="btn pri" href="https://max.ru/id1651011678_gos" target="_blank" rel="noopener">Открыть канал →</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="wrap hgrid">
+      <div>
+        <h1 class="rv">Средняя школа <em>№15</em> с углублённым изучением отдельных предметов</h1>
+        <p class="lead rv">Муниципальное бюджетное общеобразовательное учреждение Нижнекамского муниципального района Республики Татарстан. Углублённое изучение отдельных предметов, профильное обучение и системная воспитательная работа.</p>
+        <div class="hcta rv">
+          <a class="btn pri" href="#/about">О школе</a>
+          <a class="btn gh" href="#/teachers">Педагогический состав</a>
+          <a class="btn gh" href="#/contacts">Контакты</a>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="hphoto">
+          <div class="phold"><span class="em">🏫</span><small>Фотография здания школы</small></div>
+          <img src="https://ntr-24.ru/uploads/posts/2024-09/377121f4aa_srednjaja-shkola-15-nizhnekamska.webp" data-fb="img/school.jpg" alt="Здание школы №15" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.remove();}">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap pad">
+    <div class="stats rv">
+      <div class="stat"><b class="cnt" data-t="832">0</b><span>учеников</span></div>
+      <div class="stat"><b class="cnt" data-t="48">0</b><span>педагогов</span></div>
+      <div class="stat"><b class="cnt" data-t="1978">0</b><span>год основания</span></div>
+      <div class="stat"><b>1</b><span>смена · 5/6-дневка</span></div>
+    </div>
+
+    <div class="quick">
+      <a class="qcard rv" href="https://ms-edu.tatar.ru" target="_blank" rel="noopener"><span class="em">📔</span><b>Электронный дневник</b><small>Оценки и расписание · ms-edu.tatar.ru</small></a>
+      <a class="qcard rv" href="#/students" data-sub="students-first"><span class="em">🎒</span><b>Приём в 1 класс</b><small>Адреса, документы, подготовка</small></a>
+      <a class="qcard rv" href="#/students" data-sub="students-life"><span class="em">⚽</span><b>Кружки и секции</b><small>Расписание, клуб «Орлёнок», театр</small></a>
+      <a class="qcard rv" href="#/docs"><span class="em">📄</span><b>Документы школы</b><small>Устав, акты, планы, отчёты</small></a>
+    </div>
+
+    <h2 class="sect-t rv">Направления работы</h2>
+    <div class="grid3">
+      <div class="feat rv lift"><span class="em">🔬</span><h3>Углублённые предметы</h3><p>Профильное изучение отдельных дисциплин, олимпиады и проектная деятельность на всех ступенях обучения.</p></div>
+      <div class="feat rv lift"><span class="em">🕊️</span><h3>Гуманная педагогика</h3><p>Школа — региональная инновационная площадка по реализации принципов гуманной педагогики. Работает музей-лаборатория.</p></div>
+      <div class="feat rv lift"><span class="em">🏛️</span><h3>Музей и театр</h3><p>Историко-краеведческий музей и школьный театр «Вообрази»: экспозиции, экскурсии и спектакли.</p></div>
+      <div class="feat rv lift"><span class="em">🏐</span><h3>Спортклуб «Орлёнок»</h3><p>Лицензированные программы дополнительного образования, секции и соревнования. Среди педагогов — мастера спорта.</p></div>
+      <div class="feat rv lift"><span class="em">📰</span><h3>Газета «Гуманитарик»</h3><p>Школьная газета, которую выпускают ученики: репортажи, недели предметов и специальные выпуски.</p></div>
+      <div class="feat rv lift"><span class="em">📚</span><h3>Библиотечный центр</h3><p>АБИС «Руслан» и программы чтения. Педагог-библиотекарь — победитель республиканского конкурса 2026 года.</p></div>
+    </div>
+
+    <div class="dir rv">
+      <span class="ava">ФЛ<img src="img/743970.jpg" data-fb="https://edu.tatar.ru/upload/anketas/743970.jpg" alt="" referrerpolicy="no-referrer" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';}else{this.remove();}"></span>
+      <div class="t">
+        <b>Фалина Луиза Геннадьевна</b>
+        <div class="pos">Директор школы · учитель английского языка · высшая категория</div>
+        <p>Личный приём: пн–пт 14:00–16:00, сб 9:00–13:00. Запись по телефону 8 (8555) 41-28-15 или по почте sch15.nk@tatar.ru.</p>
+      </div>
+      <a class="btn gh sm" href="#/about" data-sub="about-admin">Вся администрация</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= О ШКОЛЕ ================= -->
+<section class="page" id="p-about">
+  <div class="wrap">
+    <div class="phead"><span class="eye">Сведения об образовательной организации</span><h1>О школе</h1><p>Основные сведения, руководство, структура, образование и оснащение — всё на одном сайте.</p></div>
+    <div class="subtabs" data-page="about">
+      <button data-s="about-main" class="on">Основные сведения</button>
+      <button data-s="about-admin">Руководство</button>
+      <button data-s="about-struct">Структура и управление</button>
+      <button data-s="about-edu">Образование</button>
+      <button data-s="about-mto">Оснащение и среда</button>
+      <button data-s="about-fin">Финансы и услуги</button>
+    </div>
+
+    <div class="sub on" id="about-main"><div class="pad">
+      <div class="card rv">
+        <div class="dl">
+          <div class="row"><span class="k">Полное наименование</span><span class="v">МБОУ «Средняя общеобразовательная школа №15 с углублённым изучением отдельных предметов» Нижнекамского муниципального района Республики Татарстан</span></div>
+          <div class="row"><span class="k">Краткое наименование</span><span class="v">Средняя школа №15 · МБОУ «СОШ №15» НМР РТ</span></div>
+          <div class="row"><span class="k">Дата создания</span><span class="v">1 сентября 1978 года (решение исполкома Нижнекамского горсовета №231 от 15.06.1978)</span></div>
+          <div class="row"><span class="k">Учредитель</span><span class="v">Муниципальное образование «Нижнекамский муниципальный район» РТ. Полномочия осуществляет МКУ «Исполнительный комитет НМР» РТ</span></div>
+          <div class="row"><span class="k">Управление образования</span><span class="v">Начальник — Хузин Рустем Ниязович. г. Нижнекамск, ул. Ахтубинская, 6 · пн–пт 8:00–17:00 · (8555) 47-30-37, 47-30-25 · obraz.upr@tatar.ru</span></div>
+          <div class="row"><span class="k">Юридический / почтовый адрес</span><span class="v">423582, Республика Татарстан, г. Нижнекамск, ул. Кайманова, д. 4</span></div>
+          <div class="row"><span class="k">Телефоны</span><span class="v">приёмная +7 (8555) 41-28-15 · бухгалтерия +7 (8555) 36-76-95</span></div>
+          <div class="row"><span class="k">E-mail</span><span class="v"><a href="mailto:sch15.nk@tatar.ru">sch15.nk@tatar.ru</a></span></div>
+          <div class="row"><span class="k">График работы</span><span class="v">пн–пт 8:00–16:00 · приём по личным вопросам: сб 9:00–14:00</span></div>
+          <div class="row"><span class="k">Режим обучения</span><span class="v">Одна смена. 1–4 классы — 5-дневная неделя, 5–11 классы — 6-дневная</span></div>
+          <div class="row"><span class="k">Филиалы и представительства</span><span class="v">Не имеет. Образовательная деятельность — по фактическому адресу</span></div>
+          <div class="row"><span class="k">Лицензия</span><span class="v"><a href="http://islod.obrnadzor.gov.ru/rlic/details/61508c4d-4a7b-40e4-8cd3-c8079cd0eaf8/" target="_blank" rel="noopener">Выписка из реестра лицензий ↗</a></span></div>
+          <div class="row"><span class="k">Аккредитация</span><span class="v"><a href="http://islod.obrnadzor.gov.ru/accredreestr/details/614689b1-eee7-2913-a9ac-9d797cfc8848/1/" target="_blank" rel="noopener">Выписка из реестра госаккредитации ↗</a></span></div>
+          <div class="row"><span class="k">Сообщество ВКонтакте</span><span class="v"><a href="https://vk.com/club212058332" target="_blank" rel="noopener">vk.com/club212058332 ↗</a></span></div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="sub" id="about-admin"><div class="pad">
+      <div class="grid2" id="leaders"></div>
+      <div class="card rv" style="margin-top:16px">
+        <h3 style="font-size:16px;margin-bottom:12px">График личного приёма граждан директором</h3>
+        <table class="tbl">
+          <tr><th>День</th><th>Часы приёма</th></tr>
+          <tr><td>Понедельник – пятница</td><td>14:00 – 16:00</td></tr>
+          <tr><td>Суббота</td><td>9:00 – 13:00</td></tr>
+        </table>
+        <p class="muted" style="font-size:13px;margin-top:12px">Предварительная запись: 8 (8555) 41-28-15, sch15.nk@tatar.ru. При личном приёме на вахте предъявляется паспорт. Заместитель директора по ВР Дмитриченко У. Д.: приём родителей — понедельник 15:00–16:00, school15n-kamsk@mail.ru.</p>
+      </div>
+    </div></div>
+
+    <div class="sub" id="about-struct"><div class="pad">
+      <div class="card rv">
+        <p style="font-size:14.5px;margin-bottom:14px">Управление школой осуществляется в соответствии с законодательством РФ и Уставом школы на принципах демократичности, открытости, приоритета общечеловеческих ценностей, охраны жизни и здоровья человека, свободного развития личности, единоначалия и самоуправления.</p>
+        <p style="font-size:14.5px;margin-bottom:14px">Школа самостоятельна в осуществлении образовательной, административной и финансово-экономической деятельности, разработке и принятии локальных нормативных актов в пределах, установленных законодательством и Уставом.</p>
+        <p style="font-size:14.5px;margin-bottom:18px">Непосредственное управление осуществляет директор <b>Фалина Луиза Геннадьевна</b>, действующая в соответствии с законодательством РФ, Уставом школы, трудовым договором и должностной инструкцией.</p>
+        <h3 style="font-size:15.5px;margin-bottom:12px">Коллегиальные органы управления</h3>
+        <ul class="linklist">
+          <li><a data-u="231_ Положение об общем собрании (2).pdf">Общее собрание работников — положение (PDF)</a></li>
+          <li><a data-u="230_ Положение о пед совете (2).pdf">Педагогический совет — положение (PDF)</a></li>
+        </ul>
+      </div>
+    </div></div>
+
+    <div class="sub" id="about-edu"><div class="pad">
+      <div class="grid3">
+        <div class="card lvl rv"><h3>Начальное общее</h3><div class="meta">1–4 классы · 4 года · очная форма · 400 учеников (2025–2026)</div><ul><li>Язык обучения — русский</li><li><a data-u="2 Реализуемые образовательные программы ООО(1).pdf">Реализуемые программы НОО</a></li><li><a data-u="УП НОО 2026_1 (1).pdf">Учебный план 2026–2027</a></li></ul></div>
+        <div class="card lvl rv"><h3>Основное общее</h3><div class="meta">5–9 классы · 5 лет · очная форма</div><ul><li>Язык обучения — русский</li><li>АООП ООО для детей с ЗПР и РАС</li><li><a data-u="2 Реализуемые образовательные программы ООО (1).pdf">Реализуемые программы ООО</a></li><li><a data-u="УП ООО 2026 1(1)(1).pdf">Учебный план 2026–2027</a></li></ul></div>
+        <div class="card lvl rv"><h3>Среднее общее</h3><div class="meta">10–11 классы · 2 года · очная форма</div><ul><li>Язык обучения — русский</li><li><a data-u="2 Реализуемые образовательные программы СОО (1).pdf">Реализуемые программы СОО</a></li><li><a data-u="УП СОО 2026 1 (1) (1).pdf">Учебный план 2026–2027</a></li></ul></div>
+      </div>
+      <div class="card rv" style="margin-top:16px">
+        <h3 style="font-size:15.5px;margin-bottom:12px">Стандарты и учебные документы</h3>
+        <ul class="linklist">
+          <li><a href="https://edsoo.ru/normativnye-dokumenty/" target="_blank" rel="noopener">ФГОС общего образования (edsoo.ru) ↗</a></li>
+          <li><a href="https://static.edsoo.ru/projects/fop/index.html#/sections/1" target="_blank" rel="noopener">Федеральные образовательные программы НОО / ООО / СОО ↗</a></li>
+          <li><a data-u="о языках.pdf">Положение о языке образования и изучении родных языков</a></li>
+        </ul>
+        <p class="muted" style="font-size:13px;margin-top:12px">Все учебные планы, рабочие программы и системы оценивания — во вкладке «Документы».</p>
+      </div>
+    </div></div>
+
+    <div class="sub" id="about-mto"><div class="pad">
+      <div class="grid2">
+        <div class="svc rv"><span class="em">🏫</span><h3>Оборудованные помещения</h3><p>Учебные кабинеты, спортивная инфраструктура и столовая на 276 мест. Полный перечень — в документе.</p><ul class="linklist"><li><a data-u="Обеспеченность учебных помещений сош 15.pdf">Обеспеченность учебных помещений (PDF)</a></li></ul></div>
+        <div class="svc rv"><span class="em">♿</span><h3>Доступная среда</h3><p>Паспорт доступности и акт обследования объекта. Жилых помещений и общежитий нет.</p><ul class="linklist"><li><a data-u="Паспорт.pdf">Паспорт доступности (PDF)</a></li><li><a data-u="АКТ_compressed (1).pdf">Акт обследования (PDF)</a></li></ul></div>
+        <div class="svc rv"><span class="em">💻</span><h3>Электронные ресурсы</h3><p>«Российское образование», единая коллекция ЦОР, «Открытый класс», Электронное образование РТ и другие ресурсы доступны обучающимся.</p><ul class="linklist"><li><a data-u="Положение об ЭИОС 2026.pdf">Положение об ЭИОС (2026)</a></li><li><a href="https://ms-edu.tatar.ru" target="_blank" rel="noopener">Электронное образование РТ ↗</a></li></ul></div>
+        <div class="svc rv"><span class="em">🍽️</span><h3>Питание</h3><p>Столовая на 276 мест на первом этаже, горячее питание от ООО «АБК-ПЭЙМЕНТ». Меню и документы — в разделе «Ученику → Питание».</p><ul class="linklist"><li><a href="#/students" data-sub="students-food">Перейти к питанию →</a></li></ul></div>
+      </div>
+    </div></div>
+
+    <div class="sub" id="about-fin"><div class="pad">
+      <div class="grid2">
+        <div class="svc rv"><span class="em">💼</span><h3>Платные образовательные услуги</h3><ul class="linklist"><li><a data-u="Положение о платных услуг 30_10_25.doc">Положение об оказании платных услуг (DOC)</a></li><li><a data-u="Договор платные услуги.pdf">Договор на оказание услуг (PDF)</a></li><li><a data-u="стоимость пл_ доп услуг.pdf">Стоимость на 2025–2026 уч. год (PDF)</a></li></ul></div>
+        <div class="svc rv"><span class="em">📊</span><h3>Финансово-хозяйственная деятельность</h3><p>Планы ПФХД за 2019–2025 годы, муниципальные задания, отчёты о движении средств и результатах деятельности — во вкладке «Документы».</p><ul class="linklist"><li><a href="#/docs">Открыть документы →</a></li></ul></div>
+        <div class="svc rv"><span class="em">🪑</span><h3>Вакантные места</h3><p>Вакантных мест для приёма (перевода) по программам НОО, ООО и СОО <b>нет</b> (в том числе за счёт бюджетных ассигнований всех уровней и средств физических/юридических лиц).</p><ul class="linklist"><li><a data-u="Количество.pdf">Количество вакантных мест на 11.08.2026 (PDF)</a></li></ul></div>
+        <div class="svc rv"><span class="em">🤝</span><h3>Стипендии и международное сотрудничество</h3><p>Стипендии не предусмотрены; меры социальной поддержки — в документе. Договоров с иностранными и международными организациями нет, программ с международной аккредитацией нет.</p><ul class="linklist"><li><a data-u="Информация о степендии и меры поддержки обучающихся (пдф).pdf">Виды социальной поддержки обучающихся (PDF)</a></li></ul></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= ПЕДАГОГИ ================= -->
+<section class="page" id="p-teachers">
+  <div class="wrap">
+    <div class="phead"><span class="eye">Педагогический состав</span><h1>Наши педагоги</h1><p>Полный состав школы: предметные объединения и специалисты. Нажмите на карточку, чтобы увидеть образование, категорию, стаж, курсы и награды.</p></div>
+    <div class="toolbar rv">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="tsearch" type="text" placeholder="Поиск по имени или предмету…">
+      </div>
+    </div>
+    <div class="chips rv" id="tchips"></div>
+    <div class="tcount" id="tcount"></div>
+    <div class="tgrid pad" id="tgrid"></div>
+  </div>
+</section>
+
+<!-- ================= ДОКУМЕНТЫ ================= -->
+<section class="page" id="p-docs">
+  <div class="wrap">
+    <div class="phead"><span class="eye">Документы</span><h1>Документы школы</h1><p>Устав, локальные акты, образовательные программы, отчёты и финансовая деятельность. Файлы открываются напрямую.</p></div>
+    <div class="note rv">Документы открываются напрямую (PDF / DOC / XLS). Позиции без кнопки перечислены справочно — их полные тексты опубликованы в открытом доступе на портале Электронного образования РТ.</div>
+    <div id="docsbox" class="pad"></div>
+  </div>
+</section>
+
+<!-- ================= УЧЕНИКУ ================= -->
+<section class="page" id="p-students">
+  <div class="wrap">
+    <div class="phead"><span class="eye">Ученику и родителям</span><h1>Ученику</h1><p>Учёба и экзамены, кружки и секции, приём в первый класс, питание и безопасность.</p></div>
+    <div class="subtabs" data-page="students">
+      <button data-s="students-study" class="on">Учёба и экзамены</button>
+      <button data-s="students-life">Внеурочная жизнь</button>
+      <button data-s="students-first">Будущим первоклассникам</button>
+      <button data-s="students-food">Питание</button>
+      <button data-s="students-safe">Безопасность</button>
+    </div>
+
+    <div class="sub on" id="students-study"><div class="pad">
+      <div class="grid2">
+        <div class="svc rv"><span class="em">📔</span><h3>Электронный дневник</h3><p>Оценки, расписание и домашние задания — в новой версии «Электронного образования РТ».</p><a class="btn pri sm" href="https://ms-edu.tatar.ru" target="_blank" rel="noopener">Открыть дневник ↗</a></div>
+        <div class="svc rv"><span class="em">📝</span><h3>ГИА: ОГЭ и ЕГЭ</h3><p>Расписания экзаменов, бланки, приказы и рекомендации психолога публикуются школой ежегодно. Актуальные материалы и новости ОГЭ/ЕГЭ — в канале школы.</p><a class="btn pri sm" href="https://max.ru/id1651011678_gos" target="_blank" rel="noopener">Новости экзаменов в MAX →</a></div>
+        <div class="svc rv"><span class="em">🏆</span><h3>Олимпиады</h3><p>Школьный этап ВсОШ проводится ежегодно по всем предметам. Задания, приказы и результаты текущего года — в канале школы.</p><a class="btn pri sm" href="https://max.ru/id1651011678_gos" target="_blank" rel="noopener">Материалы олимпиад в MAX →</a></div>
+        <div class="svc rv"><span class="em">📐</span><h3>Индивидуальный проект</h3><ul class="linklist"><li><a data-u="236_ Положение о проектной деятельности(1).pdf">Положение об индивидуальном проекте и его защите</a></li><li><a data-u="Паспорт проекта.doc">Паспорт проекта (DOC)</a></li><li><a data-u="Критерии оценивания проекта.doc">Критерии оценивания проекта (DOC)</a></li></ul></div>
+      </div>
+    </div></div>
+
+    <div class="sub" id="students-life"><div class="pad">
+      <div class="grid2">
+        <div class="svc rv"><span class="em">🗓️</span><h3>Кружки и секции</h3><p>Расписание всех кружковых объединений и спортивных секций школы.</p><ul class="linklist"><li><a data-u="Расписание кружков .pdf">Расписание кружков и секций (PDF)</a></li><li><a data-u="план работы (2).pdf">План внеурочной деятельности 2026–2027</a></li></ul></div>
+        <div class="svc rv"><span class="em">🏐</span><h3>Спортклуб «Орлёнок»</h3><ul class="linklist"><li><a data-u="Расписание занятий ШСК(1).pdf">Расписание занятий клуба</a></li><li><a data-u="157_ Положение .pdf">Положение о ШСК «Орлёнок»</a></li><li><a data-u="ЛИЦЕНЗИЯ(13)(5).pdf">Лицензия на допобразование</a></li><li><a data-u="Свидетелство о регистрации ШСК.pdf">Свидетельство о регистрации</a></li><li><a data-u="Календарный план работы ШСК.pdf">Календарный план работы</a></li><li><a data-u="План спортивно-массовых, физкультурно - спортивных и социально значимых мероиятий 2026-2027(1).pdf">План мероприятий 2026–2027</a></li></ul></div>
+        <div class="svc rv"><span class="em">🎭</span><h3>Школьный театр «Вообрази»</h3><p>Руководитель — педагог допобразования Корноухова Эльмира Борисовна (высшая категория, стаж 34 года).</p><ul class="linklist"><li><a data-u="театр.pdf">Приказ о создании театра «Вообрази»</a></li></ul></div>
+        <div class="svc rv"><span class="em">🏛️</span><h3>Музеи школы</h3><p>Историко-краеведческий музей и музей-лаборатория по гуманной педагогике.</p><ul class="linklist"><li><a data-u="Презентация музей.pdf">Виртуальный музей (презентация)</a></li><li><a data-u="положение историко- кроеведческий музей.pdf">Положение о музее</a></li><li><a data-u="Сертификат о регистрации на Портале школьных музеев РФ(1).pdf">Сертификат портала школьных музеев РФ</a></li><li><a data-u="Положение о музее лаборатории.pdf">Положение о музее-лаборатории</a></li></ul></div>
+        <div class="svc rv"><span class="em">📚</span><h3>Библиотечный центр</h3><p>Информационно-библиотечный центр с АБИС «Руслан». Педагог-библиотекарь Коновалова Н. В. — абсолютный победитель республиканского конкурса «Лучший школьный библиотекарь — 2026».</p><ul class="linklist"><li><a data-u="библ.pdf">Положение об информационно-библиотечном центре</a></li></ul></div>
+        <div class="svc rv"><span class="em">📸</span><h3>Новости и фотографии</h3><p>Фотографии событий, экскурсии, праздники и объявления — всё публикуется в официальном канале школы в MAX.</p><a class="btn pri sm" href="https://max.ru/id1651011678_gos" target="_blank" rel="noopener">Открыть канал →</a></div>
+      </div>
+    </div></div>
+
+    <div class="sub" id="students-first"><div class="pad">
+      <div class="card rv" style="margin-bottom:16px">
+        <h3 style="font-size:16px;margin-bottom:10px">Адреса, закреплённые за школой №15</h3>
+        <div class="addr">пр. Химиков: 94, 96, 100, 102, 104, 106, 108, 110, 112 · ул. Лесная: 23, 25 · ул. Кайманова: 3, 3А, 5, 11, 2/18, 6, 8, 12, 14, 18, 18а · ул. Гагарина: 27, 29, 31, 35, 35а, 37, 41, 41а, 45 · ул. Менделеева: 12, 14, 16</div>
+        <ul class="linklist">
+          <li><a data-u="Постановление от 02_03_2026 № 178 О закреплении муниципальных образовательных организаций за конкретными территориями НМР.pdf">Постановление о закреплении территорий (02.03.2026 №178)</a></li>
+          <li><a data-u="15 школа будущие первоклассники(2).pdf">График подготовительных занятий для будущих первоклассников</a></li>
+          <li><a data-u="Программа бесплатных занятий по подготовке к школе(4).doc">Программа бесплатных подготовительных занятий (DOC)</a></li>
+          <li><a data-u="Квота на приём в 1 ый класс(1).docx">Квота на приём в 1 класс на 2027–2028 (DOCX)</a></li>
+          <li><a data-u="График приёма документов на 2026-2027 учебный год (1).docx">График приёма документов в 1 класс (DOCX)</a></li>
+          <li><a data-u="Заявление на зачисление(1)(1).pdf">Заявление на зачисление (PDF)</a></li>
+          <li><a data-u="Перечень документов для поступления в первый класс(1)(1).docx">Перечень документов для поступления (DOCX)</a></li>
+          <li><a data-u="Общая информация для родителей будущих первоклассников.pdf">Общая информация для родителей (PDF)</a></li>
+          <li><a data-u="Памятка для родителей будущих первоклассников.jpg">Памятка родителям (изображение)</a></li>
+          <li><a data-u="Приложение Тестирующие организации(1).pdf">Организации, тестирующие знание русского языка</a></li>
+        </ul>
+      </div>
+    </div></div>
+
+    <div class="sub" id="students-food"><div class="pad">
+      <div class="grid2">
+        <div class="svc rv"><span class="em">🍽️</span><h3>Как организовано питание</h3>
+          <div class="kv">
+            <span>Оператор: <b>ООО «АБК-ПЭЙМЕНТ»</b> (поставка продуктов и горячее питание)</span>
+            <span>Столовая: <b>276 мест</b>, первый этаж, кухня оснащена полностью</span>
+            <span>Заведующая столовой: <b>Шостова Татьяна Павловна</b></span>
+            <span>Телефон столовой: <b>8 (8555) 41-28-12</b></span>
+            <span>Отзывы и предложения: <b>8 987 231-60-87</b> (региональный директор Шакирянова Д. Х.)</span>
+            <span>Куратор в управлении образования: <b>Матвеева Т. Г.</b>, 8 919 644-32-79</span>
+            <span>Управление образования: <b>8 (8555) 47-30-31</b></span>
+          </div>
+        </div>
+        <div class="svc rv"><span class="em">📋</span><h3>Меню и документы</h3><ul class="linklist">
+          <li><a data-u="млад__compressed (1)(1).pdf">Примерное 12-дневное меню — начальная школа</a></li>
+          <li><a data-u="Стар_город-1.pdf">Примерное 12-дневное меню — старшие классы</a></li>
+          <li><a data-u="для лагеря(1).pdf">Примерное меню для лагеря</a></li>
+          <li><a data-u="Квитанция на питание по новым реквизитам.docx">Квитанция на оплату питания (DOCX)</a></li>
+          <li><a data-u="Постановление № 994 от 31_08_2026г_ с 01_09_2026г_ Общее.pdf">Постановление №994 от 31.08.2026</a></li>
+          <li><a data-u="Пост_1248_compressed.pdf">Постановление №1246 от 26.10.2026 — меры соцподдержки</a></li>
+          <li><a data-u="Положение о контроле питания 2023(1).docx">Комиссия по контролю качества питания (DOCX)</a></li>
+        </ul></div>
+      </div>
+    </div></div>
+
+    <div class="sub" id="students-safe"><div class="pad">
+      <div class="grid2">
+        <div class="svc rv"><span class="em">📞</span><h3>Телефоны доверия</h3>
+          <div class="kv">
+            <span>Детский телефон доверия (бесплатно, анонимно, круглосуточно): <b>8-800-2000-122</b></span>
+            <span>Экстренная психологическая помощь (Нижнекамск): <b>8 (8555) 366-555</b></span>
+            <span>Линия «Дети Онлайн» (безопасный интернет): <b>8-800-25-000-15</b>, helpline@detionline.org</span>
+            <span>Уполномоченный по правам ребёнка в РТ: <b>8 (843) 236-61-64</b></span>
+            <span>Минобрнауки РТ, горячая линия: <b>8 (843) 222-78-11, 222-78-12</b></span>
+            <span>Центр «Эйдос»: <b>8 (8555) 42-69-23</b> · Центр «Веста»: <b>8 (8555) 41-53-53</b></span>
+            <span>Центр «Балкыш» (круглосуточно): <b>8 (8555) 42-83-83</b></span>
+          </div>
+        </div>
+        <div class="svc rv"><span class="em">🛡️</span><h3>Памятки и профилактика</h3><p>Школа ведёт работу по дорожной безопасности, профилактике терроризма и интернет-рисков. Актуальные памятки:</p><ul class="linklist">
+          <li><a data-u="Выдержки.pdf">Профилактика интернет-рисков (PDF)</a></li>
+          <li><a data-u="Рекомендации.pdf">Безопасный интернет — рекомендации</a></li>
+          <li><a data-u="15(1).pdf">Информационная безопасность 13–17 лет</a></li>
+          <li><a data-u="Памятка.pdf">О запрете сбора денежных средств + памятка</a></li>
+          <li><a data-u="Телефоны доверия 001(1).jpg">Телефоны доверия по фактам коррупции</a></li>
+        </ul></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= УЧИТЕЛЮ ================= -->
+<section class="page" id="p-staff">
+  <div class="wrap">
+    <div class="phead"><span class="eye">Педагогам</span><h1>Учителю</h1><p>Профсоюз, методическая работа, национальное образование и школьная пресса.</p></div>
+    <div class="grid2 pad">
+      <div class="svc rv"><span class="em">🤝</span><h3>Профком и охрана труда</h3><p>Профсоюзный комитет школы защищает трудовые права педагогов; работа по охране труда ведётся постоянно. Вакансий на текущий момент нет.</p><ul class="linklist"><li><a data-u="230_ Положение о пед совете (2).pdf">Положение о педагогическом совете</a></li></ul></div>
+      <div class="svc rv"><span class="em">⚖️</span><h3>Антикоррупционная деятельность</h3><p>Школа ведёт антикоррупционную работу и принимает обращения по телефонам доверия.</p><ul class="linklist"><li><a data-u="Телефоны доверия 001(1).jpg">Телефоны доверия по фактам коррупции</a></li></ul></div>
+      <div class="svc rv"><span class="em">🕊️</span><h3>Инновационная площадка</h3><p>Региональная инновационная площадка по реализации принципов гуманной педагогики. Работает музей-лаборатория.</p><ul class="linklist"><li><a data-u="Конспект урока (1)(1).pdf">Конспект урока математики 4–5 класс</a></li><li><a data-u="Положение о Совете музея.pdf">Положение о Совете музея-лаборатории</a></li></ul></div>
+      <div class="svc rv"><span class="em">🌍</span><h3>Национальное образование</h3><ul class="linklist"><li><a data-u="план месячника родного языка 2026.pdf">План месячника родного языка — 2026</a></li><li><a data-u="Указ Президента РТ от 06_07_2020 О создании комиссии по вопросам сохранения и развития тат яз.pdf">Указ Президента РТ от 06.07.2020</a></li><li><a data-u="ст_68 КОНСТИТУЦИИ РФ.pdf">Ст. 68 Конституции РФ</a></li><li><a data-u="ФЗ.pdf">ФЗ №273, статья 14</a></li></ul></div>
+      <div class="svc rv" style="grid-column:1/-1"><span class="em">📰</span><h3>Школьная газета «Гуманитарик»</h3><p>Выпуски газеты, которую делают ученики и педагоги:</p><ul class="linklist" id="gazeta"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КОНТАКТЫ ================= -->
+<section class="page" id="p-contacts">
+  <div class="wrap">
+    <div class="phead"><span class="eye">Контакты</span><h1>Как нас найти</h1><p>Школа открыта для учеников, родителей и гостей. Приёмная работает в рабочие дни.</p></div>
+    <div class="grid2 pad" style="grid-template-columns:.9fr 1.1fr">
+      <div class="card rv">
+        <div class="crow">
+          <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><b>ул. Кайманова, д. 4</b><small>423582, Республика Татарстан, г. Нижнекамск</small></div>
+          <button class="cpy" data-c="423582, Республика Татарстан, г. Нижнекамск, ул. Кайманова, д. 4" title="Скопировать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+        <div class="crow">
+          <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <div><b><a href="tel:+78555412815">+7 (8555) 41-28-15</a></b><small>приёмная · бухгалтерия: +7 (8555) 36-76-95 · столовая: 41-28-12</small></div>
+          <button class="cpy" data-c="+7 (8555) 41-28-15" title="Скопировать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+        <div class="crow">
+          <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span>
+          <div><b><a href="mailto:sch15.nk@tatar.ru">sch15.nk@tatar.ru</a></b><small>официальная почта школы</small></div>
+          <button class="cpy" data-c="sch15.nk@tatar.ru" title="Скопировать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        </div>
+        <div class="crow">
+          <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+          <div><b>пн–пт 8:00–16:00</b><small>приём по личным вопросам: сб 9:00–14:00 · одна смена</small></div>
+        </div>
+        <div class="crow">
+          <span class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l2-4.9a8.4 8.4 0 1 1 16-4.6z"/></svg></span>
+          <div><b><a href="https://max.ru/id1651011678_gos" target="_blank" rel="noopener">Канал школы в MAX ↗</a></b><small>новости и объявления · <a href="https://vk.com/club212058332" target="_blank" rel="noopener">сообщество ВКонтакте ↗</a></small></div>
+        </div>
+      </div>
+      <div class="map rv">
+        <iframe src="https://yandex.ru/map-widget/v1/?text=Нижнекамск%2C%20улица%20Кайманова%2C%204&z=17" title="Школа №15 на карте" loading="lazy" allowfullscreen></iframe>
+        <a class="btn pri sm" href="https://yandex.ru/maps/?text=Нижнекамск%2C%20улица%20Кайманова%2C%204" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= ПОДВАЛ ================= -->
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fcol">
+        <a class="brand" href="#/home"><b>15</b><span>Школа №15</span></a>
+        <p>МБОУ «Средняя общеобразовательная школа №15 с углублённым изучением отдельных предметов» Нижнекамского муниципального района Республики Татарстан. Основана в 1978 году.</p>
+      </div>
+      <div class="fcol"><h4>Разделы</h4><ul><li><a href="#/about">О школе</a></li><li><a href="#/teachers">Педагоги</a></li><li><a href="#/docs">Документы</a></li><li><a href="#/students">Ученику</a></li><li><a href="#/staff">Учителю</a></li></ul></div>
+      <div class="fcol"><h4>Ресурсы</h4><ul><li><a href="https://max.ru/id1651011678_gos" target="_blank" rel="noopener">Новостной канал MAX</a></li><li><a href="https://ms-edu.tatar.ru" target="_blank" rel="noopener">Электронный дневник</a></li><li><a href="https://vk.com/club212058332" target="_blank" rel="noopener">ВКонтакте</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© <span id="yr"></span> Средняя школа №15 · Нижнекамск</span><span>Учебный проект — концепт-редизайн. Данные перенесены из открытых источников портала Электронного образования РТ.</span></div>
+  </div>
+</footer>
+
+<!-- Модальное окно педагога -->
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="mbg" id="mbg"></div>
+  <div class="mcard">
+    <div class="mx"><button id="mclose" aria-label="Закрыть">✕</button></div>
+    <div class="mbody" id="mbody"></div>
+  </div>
+</div>
+
+<!-- Секретные настройки (5 кликов по лого) -->
+<div id="settings" role="dialog" aria-modal="true" aria-label="Настройки оформления">
+  <div class="mbg" id="sbg"></div>
+  <div class="mcard">
+    <div class="mx"><button id="sclose" aria-label="Закрыть">✕</button></div>
+    <div class="mbody">
+      <h3 style="font-size:20px;margin-bottom:4px">Настройки оформления</h3>
+      <p class="muted" style="font-size:13px;margin-bottom:6px">Секретная панель · открывается пятью кликами по логотипу в шапке</p>
+      <div class="msec"><h4>Палитра</h4><div class="pals" id="pals"></div></div>
+      <div class="msec"><h4>Проверка фотографий</h4>
+        <p class="muted" style="font-size:13px;margin-bottom:10px">Проверяет наличие всех фото педагогов в папке img/ и доступность фото школы.</p>
+        <button class="btn pri sm" id="chkBtn">Проверить фото</button>
+        <div id="chkRes"></div>
+      </div>
+      <div class="msec"><button class="btn gh sm" id="resetBtn">Сбросить оформление</button></div>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ================= УТИЛИТЫ ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const BASE='https://edu.tatar.ru';
+const SCHOOL_URL='https://ntr-24.ru/uploads/posts/2024-09/377121f4aa_srednjaja-shkola-15-nizhnekamska.webp';
+function U(ref){
+  if(/^https?:/.test(ref)) return ref;
+  let path;
+  if(ref[0]==='#'){const i=ref.indexOf('/');path='/upload/storage/org'+ref.slice(1,i)+'/files/'+ref.slice(i+1);}
+  else if(ref[0]==='/') path=ref;
+  else path='/upload/storage/org1555/files/'+ref;
+  try{path=decodeURIComponent(path);}catch(e){}
+  return BASE+path.split('/').map(encodeURIComponent).join('/');
+}
+const initials=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ONERR='if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb="";}else{this.remove();}';
+
+/* ================= ПЕДАГОГИ ================= */
+const GROUPS={adm:'Администрация',rus:'Русский язык и литература',mat:'Математика · физика · информатика',rod:'Родной язык и литература',ino:'Иностранные языки',ist:'История и обществознание',est:'Естественные науки',fiz:'Физкультура · технология · ИЗО · ОБЗР',nach:'Начальные классы',spec:'Специалисты',dop:'Дополнительное образование'};
+const QW={'Высшая':'высшая','Первая':'первая','Наставник':'педагог-наставник'};
+const T=[
+{n:'Фалина Луиза Геннадьевна',g:['adm','ino'],p:'Директор · учитель английского языка',ph:'743970',ed:'высшее',sp:'учитель английского языка',q:'Высшая',st:['27 лет','27 лет','5 лет'],pk:[[2022,'','Цифровая трансформация образовательной организации (72 ч)','УВО «Институт управления ТИСБИ»'],[2024,'','Профилактика и противодействие коррупции в ОО (16 ч)','ИРО РТ'],[2024,'','Обработка персональных данных в ОО (36 ч)','Центр инновационного образования и воспитания'],[2025,'','Контрактная система в сфере закупок (40 ч)','АНО ДПО «Региональный кадровый центр»']],aw:['Почётная грамота управления образования НМР РТ, 2016','Почётная грамота МО «Нижнекамский муниципальный район» РТ, 2019','Почётная грамота Татарстанской республиканской организации профсоюза образования, 2022','Почётная грамота Федерации профсоюзов РТ, 2024','Почётная грамота Министерства образования и науки РТ, 2025','Медаль Януша Корчака «За эффективные образовательные программы», 2009','Медаль «За вклад в развитие образования» совета «Одарённые дети — будущее России», 2010','Памятная медаль «Землякам героям» ВООВ «Боевое братство», 2022','Серебряный знак отличия «Сердце и лебедь» Международного центра гуманной педагогики, 2024']},
+{n:'Тюленева Елена Александровна',g:['adm','rus'],p:'Заместитель директора по УР · учитель русского языка и литературы',ph:'602382',ed:'высшее',sp:'филолог, преподаватель русского языка и литературы',q:'Высшая',st:['33 года','33 года','13 лет'],pk:[[2021,'','Развитие компетентности педагога по формированию функциональной грамотности в условиях ФГОС','КИУ им. В. Г. Тимирясова']],aw:['Почётная грамота МОиН РТ, 2024','Почётная грамота Татарстанской профсоюзной организации профсоюза образования, 2023','Почётная грамота Нижнекамского муниципального района, 2013']},
+{n:'Плотникова Регина Евгеньевна',g:['adm','est'],p:'Заместитель директора по УР · учитель географии и биологии',ph:'581212',ed:'высшее',sp:'педагог географии и биологии',q:'Первая',st:['8 лет','8 лет','8 лет'],pk:[[2021,'География','','']],aw:['Победитель республиканского гранта «Наш новый учитель», 2018','Победитель в номинации «Открытие года» школьного этапа «Учитель года — 2019»']},
+{n:'Дмитриченко Ульяна Дмитриевна',g:['adm'],p:'Заместитель директора по ВР · учитель биологии',ph:'',ed:'',sp:'',q:'',st:['','',''],pk:[['','Биология','','']],aw:[],extra:'Приём родителей: понедельник 15:00–16:00 · school15n-kamsk@mail.ru'},
+{n:'Гора Алсу Сагитовна',g:['adm','ino'],p:'Заместитель директора по национальному образованию · учитель английского языка',ph:'727236',ed:'высшее',sp:'учитель английского языка; переподготовка: менеджмент в образовании',q:'Высшая',st:['15 лет','15 лет','2 года'],pk:[[2022,'Иностранный язык','Инновационные подходы к преподаванию иностранного языка в рамках ФГОС; формирование и оценивание читательской грамотности','НГПУ; ЦНППМ КФУ']],aw:['Почётная грамота Нижнекамской городской организации профсоюза, 2017','Почётная грамота управления образования НМР РТ, 2019']},
+{n:'Набиуллина Ландыш Ильдусовна',g:['adm','nach'],p:'Заместитель директора по УР · учитель начальных классов',ph:'12020',ed:'высшее',sp:'учитель начальных классов; переподготовка: учитель татарского языка и литературы',q:'Высшая',st:['28 лет','28 лет','8 лет'],pk:[[2019,'Начальные классы','Компетентностный подход в профессиональной деятельности педагога как системная характеристика качества НОО','Нижнекамский педагогический колледж']],aw:['Почётная грамота управления образования НМР РТ и профсоюза, 2024']},
+{n:'Дмитриченко Нина Алексеевна',g:['rus'],p:'Учитель русского языка и литературы',ph:'4729',ed:'высшее',sp:'учитель русского языка и литературы',q:'Высшая',st:['44 года','44 года','34 года'],pk:[[2017,'Русский язык','Педагогические технологии — ресурс совершенствования профессиональных компетенций учителя в условиях системно-деятельностного подхода','НГПУ']],aw:['Почётная грамота Министерства образования и науки РФ, 2010','Почётная грамота Министерства образования и науки РТ, 2006','Почётная грамота Нижнекамского объединённого Совета народных депутатов, 2005','Благодарственное письмо МОиН РТ, 2018','Нагрудный знак «За заслуги в образовании», 2018']},
+{n:'Суркова Наталья Викторовна',g:['rus'],p:'Учитель русского языка и литературы',ph:'687212',ed:'высшее',sp:'филология',q:'Высшая',st:['32 года','32 года','32 года'],pk:[[2023,'Русский язык','Эффективное использование современных образовательных технологий при подготовке к интеллектуальным состязаниям в условиях обновлённого ФГОС ООО','Елабужский институт КФУ']],aw:['Почётная грамота управления образования, 2012','Почётная грамота МОиН РФ, 2012']},
+{n:'Игнатьева Любовь Ивановна',g:['rus'],p:'Учитель русского языка и литературы',ph:'4764',ed:'высшее',sp:'филолог, преподаватель',q:'Высшая',st:['47 лет','40 лет','40 лет'],pk:[[2018,'Русский язык','Модернизация педагогической деятельности учителя русского языка и литературы в свете требований ФГОС ООО','НГПУ']],aw:['Почётная грамота управления образования НМР РТ и профсоюза, 2012','Почётная грамота главы МО «Нижнекамский муниципальный район», 2018','Благодарственное письмо средней школы №15, 2024']},
+{n:'Иванова Альбина Альбертовна',g:['rus'],p:'Учитель русского языка и литературы',ph:'185530',ed:'высшее',sp:'экономика и управление (по диплому)',q:'',st:['13 лет','9 лет','9 лет'],pk:[],aw:['Благодарственное письмо средней школы №15, 2018']},
+{n:'Назипова Диана Рафаэлевна',g:['mat'],p:'Учитель математики · классный руководитель',ph:'604512',ed:'высшее',sp:'учитель математики',q:'Первая',st:['7 лет','7 лет','7 лет'],pk:[[2022,'Математика','Деятельность учителя математики в условиях обновлённых ФГОС ООО','КИУ им. В. Г. Тимирясова']],aw:['Благодарственные письма средней школы №15, 2021, 2022, 2023']},
+{n:'Фатхуллина Эльвира Ромилевна',g:['mat'],p:'Учитель физики',ph:'689011',ed:'высшее',sp:'педагогическое образование',q:'Первая',st:['24 года','4 года','4 года'],pk:[[2022,'Математика','Деятельность учителя математики в условиях обновлённых ФГОС ООО','КИУ им. В. Г. Тимирясова']],aw:['Почётная грамота МБОУ «СОШ №15», 2024']},
+{n:'Саликова Наталья Сергеевна',g:['mat'],p:'Учитель математики',ph:'683626',ed:'высшее',sp:'экономист (по диплому)',q:'Первая',st:['15 лет','5 лет','4 года'],pk:[],aw:['Почётная грамота средней школы №15, 2024']},
+{n:'Мачтакова Ирина Александровна',g:['mat','fiz'],p:'Учитель математики и технологии',ph:'4762',ed:'высшее',sp:'бакалавр, 44.03.01 Педагогическое образование',q:'Высшая',st:['36 лет','36 лет','36 лет'],pk:[[2022,'Начальные классы','Формирование и оценивание функциональной грамотности школьников (PISA), в т. ч. 16 ч по работе с детьми с ОВЗ','КИУ им. В. Г. Тимирясова']],aw:['Почётные грамоты ГУО, 2000, 2001','Почётная грамота МО «Нижнекамский муниципальный район» РТ, 2023','Победитель конкурса «Гордость школы» в номинации «Эффективно работающий классный руководитель», 2008','Дипломы Всероссийского фестиваля «Открытый урок», 2011, 2012','Победитель школьного этапа «Учитель года — 2018» в номинации «Учитель-творец»','Диплом победителя Всероссийского педагогического конкурса, 2019','Диплом победителя конкурса «Педлидер», 2021, 2022','Диплом победителя фестиваля «Школа будущего», 2022','Серебряный знак отличия «Сердце и лебедь», учитель гуманной педагогики, 2024','…и ещё более 60 грамот, дипломов и сертификатов']},
+{n:'Сибгатуллина Гульназ Ильсуровна',g:['mat'],p:'Учитель математики',ph:'689051',ed:'высшее',sp:'педагогическое образование: математика и информатика в билингвальной образовательной среде',q:'',st:['5 лет','',''],pk:[],aw:[]},
+{n:'Яковлева Дарья Денисовна',g:['mat'],p:'Учитель информатики',ph:'754258',ed:'неполное высшее',sp:'педагог',q:'',st:['2 года','2 года','0 лет'],pk:[],aw:[]},
+{n:'Гизатуллина Гульнара Хамисовна',g:['rod'],p:'Учитель татарского языка и литературы',ph:'9491',ed:'высшее',sp:'учитель татарского языка и литературы',q:'Высшая',st:['29 лет','29 лет','29 лет'],pk:[[2019,'Татарский язык и литература','Методика преподавания родного (татарского) языка и литературы: инновационные подходы в условиях ФГОС','Елабужский институт КФУ']],aw:['Почётные грамоты школы №15, 2004, 2008','Благодарственные письма управления культуры Набережных Челнов и Татарского драмтеатра, 2010','Почётная грамота управления образования НМР РТ, 2011','Дипломы МОиН РТ конкурса-акции «Мин татарча сөйләшәм!»: II место 2013, III место 2015','Обладатель гранта «Наш лучший учитель», 2014','Почётная грамота МО «Нижнекамский муниципальный район» РТ, 2018','Почётная грамота Министерства образования и науки РТ, 2023']},
+{n:'Халикова Нурсина Далифовна',g:['rod'],p:'Учитель татарского языка и литературы',ph:'7332',ed:'высшее',sp:'филология: учитель татарского и русского языков и литературы',q:'Высшая',st:['27 лет','27 лет','26 лет'],pk:[[2017,'Татарский язык и литература','Обучение татарскому языку и литературе в билингвальной среде в условиях ФГОС (руководители МО)','ИРО РТ']],aw:['Диплом МОиН РТ — II место «Мин татарча сөйләшәм!», 2013','Диплом I степени республиканского фестиваля «Сәхнә көзгесе», 2016; II степени — 2019','Диплом III степени фестиваля-конкурса «Бәхет йолдызы», 2015','Почётная грамота МО «Нижнекамский муниципальный район» РТ, 2022','Благодарственное письмо Всемирного конгресса татар, 2025','Дипломы за подготовку призёров и победителей олимпиад по татарскому языку, 2013–2026','Благодарственные письма средней школы №15, 2021–2026']},
+{n:'Ахметова Миляуша Индусовна',g:['rod'],p:'Учитель татарского языка и литературы',ph:'13472',ed:'высшее',sp:'филология; переподготовка: учитель родного языка и литературы',q:'Высшая',st:['26 лет','26 лет','24 года'],pk:[[2017,'Татарский язык и литература','Обучение татарскому языку и литературе в билингвальной среде в условиях ФГОС (руководители МО)','ИРО РТ']],aw:['Почётная грамота городского управления образования, 2007','Победитель конкурса «Гордость школы», 2008','Диплом победителя городского конкурса кабинетов татарского языка, 2010','Диплом МОиН РТ — II место «Мин татарча сөйләшәм!», 2013','Дипломы за подготовку победителей «Татар.Теле.Инфо», 2017','Почётная грамота МО «Нижнекамский муниципальный район» РТ, 2022','Благодарственное письмо фестиваля «Кызыл төлке», 2022','Почётная грамота Федерации профсоюзов РТ, 2023']},
+{n:'Фатхуллина Гузял Фагимовна',g:['rod'],p:'Учитель татарского языка и литературы',ph:'621302',ed:'высшее',sp:'татарский язык и литература',q:'Высшая',st:['29 лет','29 лет','29 лет'],pk:[[2017,'Родной язык и литература','','']],aw:['Почётная грамота управления образования, 2002','Грамота главы администрации НМР, 2005','Почётная грамота МОиН РТ, 2015','Нагрудный знак «За заслуги в образовании», 2019','Благодарственные письма МОиН РТ, 2010, 2014, 2018, 2019, 2020','Благодарственные письма средней школы №15, 2021–2023']},
+{n:'Нуртдинова Гульсина Асхатовна',g:['rod'],p:'Учитель родного языка и литературы',ph:'666337',ed:'высшее',sp:'русский язык и литература',q:'Высшая',st:['30 лет','30 лет','30 лет'],pk:[[2021,'Родной язык и литература','Достижение личностных, метапредметных и предметных результатов на уроках родного языка и литературы в условиях ФГОС (+16 ч ОВЗ)','НГПУ']],aw:['Нагрудный знак «За заслуги в образовании», 2011','Почётные грамоты МОиН РТ, 2009, 2014','Диплом победителя республиканского конкурса авторских программ и элективных курсов, 2014','Благодарственные письма главы НМР и управления образования, 2011–2018','Грамота и благодарственное письмо МБОУ «СОШ №15», 2025']},
+{n:'Тахавеева Эндже Хабибрахмановна',g:['ino'],p:'Учитель английского и немецкого языков',ph:'573889',ed:'высшее',sp:'учитель английского и немецкого языков, филология',q:'Первая',st:['26 лет','26 лет','26 лет'],pk:[[2022,'Иностранный язык','Повышение качества обучения английскому через современные образовательные технологии (+16 ч ОВЗ)','НГПУ']],aw:['Почётная грамота управления образования НМР РТ, 2023']},
+{n:'Созонова Татьяна Николаевна',g:['ino'],p:'Учитель французского и английского языков',ph:'305544',ed:'высшее',sp:'учитель французского и английского языков',q:'Первая',st:['39 лет','24 года','24 года'],pk:[[2021,'Иностранный язык','Совершенствование методической компетентности учителей иностранного языка в условиях ФГОС (дистанционно)','КФУ']],aw:['Грамота «Эффективно работающий учитель» по итогам 2025–2026, 2026','Победитель школьного этапа конкурса «Учитель года», 2025','Почётная грамота МО «Нижнекамский муниципальный район» РТ, 2023','Почётные грамоты школы №15 и управления образования, 2012, 2018']},
+{n:'Валиева Гузель Ильясовна',g:['ino'],p:'Учитель английского и немецкого языков',ph:'740597',ed:'высшее',sp:'учитель английского и немецкого языков, филология',q:'Высшая',st:['25 лет','21 год','21 год'],pk:[[2023,'Иностранный язык','Активное и интерактивное обучение в школе: вопросы преподавания иностранного языка (72 ч, в т. ч. 16 ч ОВЗ/РАС)','КФУ, ИФМК'],[2023,'','Формирование готовности педагогов к развитию читательской грамотности школьников (36 ч)','ЦНППМ КФУ'],[2019,'','Переподготовка: реализация адаптивных программ в условиях инклюзивного образования','КИУ им. В. Г. Тимирясова'],[2023,'','Деятельность советника директора по воспитанию (140 ч)','РДЮЦ, Москва']],aw:['Почётная грамота за активную работу в профсоюзе, 2020','Благодарственные письма за подготовку участников универсиады и конкурса «Speaking contest», 2019, 2021','Благодарственное письмо оргкомитета игры «Happy day quest», 2022']},
+{n:'Чернятьева Татьяна Алексеевна',g:['ist'],p:'Учитель истории и обществознания',ph:'537218',ed:'высшее',sp:'педагогика и методика начального образования',q:'Первая',st:['28 лет','28 лет','5 лет'],pk:[[2019,'','Менеджмент в образовании: ключевые компетенции руководителя','ИРО РТ']],aw:['Почётная грамота управления образования НМР РТ, 2005','Почётная грамота Министерства образования и науки РТ, 2011','Почётная грамота республиканского комитета профсоюза, 2018']},
+{n:'Ефимова Диляра Камилевна',g:['ist'],p:'Учитель обществознания',ph:'595360',ed:'высшее',sp:'обществознание в общеобразовательном процессе',q:'Первая',st:['16 лет','14 лет','7 лет'],pk:[[2026,'История','Воспитание социально активной личности средствами предметной деятельности в системе требований ФГОС (+16 ч первая помощь)','Елабужский институт КФУ']],aw:[]},
+{n:'Султанов Ленар Закариевич',g:['ist','fiz'],p:'Учитель истории и ОБЗР',ph:'683822',ed:'высшее',sp:'история с дополнительной специальностью педагогика',q:'Первая',st:['31 год','4 года','4 года'],pk:[[2024,'ОБЖ','','']],aw:['Благодарственные письма средней школы №15, 2024, 2025','Благодарственное письмо РИК НМУ РТ, 2025']},
+{n:'Наумова Валерия Сергеевна',g:['est'],p:'Учитель биологии',ph:'735357',ed:'высшее',sp:'биология',q:'',st:['','7 лет','2 года'],pk:[['','Биология','','']],aw:[]},
+{n:'Васильева Оксана Владимировна',g:['fiz'],p:'Учитель физической культуры',ph:'11680',ed:'высшее',sp:'учитель физической культуры, тренер по волейболу, инструктор ЛФК и массажист',q:'Высшая',st:['29 лет','25 лет','25 лет'],pk:[[2018,'Физическая культура','Современный урок физической культуры и безопасности жизнедеятельности в условиях ФГОС','Елабужский институт КФУ']],aw:['Мастер спорта по баскетболу','Победитель гранта «Наш лучший учитель» МОиН РТ, 2012, 2013, 2014','Нагрудный знак «За заслуги в образовании», 2013','Почётные грамоты МОиН РТ за подготовку призёров регионального этапа ВсОШ по физкультуре, 2011–2018','Диплом III степени республиканского конкурса «Инновация», 2016','Почётная грамота Министерства образования и науки РФ, 2017']},
+{n:'Каламбет Инна Анатольевна',g:['fiz'],p:'Учитель ИЗО',ph:'8375',ed:'среднее',sp:'воспитатель детского сада (по диплому)',q:'Первая',st:['34 года','34 года','28 лет'],pk:[[2015,'Искусство','Современные уроки в предметной области «Искусство» в условиях ФГОС','Нижнекамский институт социально-педагогических технологий и ресурсов']],aw:['Почётная грамота ГУО, 2003','Диплом II степени творческой панорамы в номинации ИЗО, 2010','Благодарственное письмо за руководство научно-исследовательским проектом, 2010','Сертификат о внесении в Книгу почёта средней школы №15, 2019']},
+{n:'Ямщиков Сергей Николаевич',g:['fiz'],p:'Учитель технологии',ph:'740197',ed:'средне-профессиональное',sp:'право и организация социального обеспечения',q:'',st:['33 года','1 год','1 год'],pk:[],aw:[]},
+{n:'Демидова Татьяна Петровна',g:['fiz'],p:'Учитель технологии',ph:'753934',ed:'высшее',sp:'экономист (по диплому); переподготовка: технология',q:'',st:['31 год','3 года','3 года'],pk:[[2023,'Технология','Технология: теория и методика преподавания в образовательной организации (600 ч)','ООО «Инфоурок», Смоленск']],aw:['Почётная грамота МБОУ «СОШ №20» НМР РТ, 2018','Почётная грамота управления образования НМР РТ, 2023','Грамота «Эффективно работающий учитель», май 2026']},
+{n:'Абзалова Гульфина Мирзануровна',g:['nach'],p:'Учитель начальных классов',ph:'12158',ed:'высшее',sp:'психолог, преподаватель психологии (по диплому)',q:'Высшая',st:['41 год','41 год','41 год'],pk:[[2024,'Начальные классы','Совершенствование компетентности учителей начальных классов по формированию функциональной грамотности в условиях обновлённых ФГОС НОО','Нижнекамский педагогический колледж']],aw:['Почётная грамота управления образования НМР РТ, 1998','Грамота главы администрации НМР, 2000','Победитель конкурса «Гордость школы», 2007, 2008, 2009','Почётная грамота Министерства образования и науки РТ, 2015','Включена в Книгу почёта средней школы №15','Знак отличия «Отличник сферы образования и науки Республики Татарстан», 2023']},
+{n:'Аракчеева Надежда Васильевна',g:['nach'],p:'Учитель начальных классов',ph:'4593',ed:'высшее',sp:'учитель начальных классов, педагог-психолог',q:'Высшая',st:['38 лет','38 лет','38 лет'],pk:[[2024,'Начальные классы','Совершенствование компетентности учителей начальных классов по формированию функциональной грамотности в условиях обновлённых ФГОС НОО','Нижнекамский педагогический колледж']],aw:['Победитель конкурса лучших учителей РФ (ПНП «Образование»), 2009','Победитель конкурса лучших учителей Республики Татарстан, 2014','Нагрудный знак «За заслуги в образовании», 2024','Почётная грамота МОиН РТ, 2018','Победитель конкурса «Гордость школы», 2007–2012','Благодарственные письма средней школы №15, 2019–2024']},
+{n:'Ахтямова Регина Юрьевна',g:['nach'],p:'Учитель начальных классов',ph:'727519',ed:'средне-профессиональное',sp:'учитель начальных классов',q:'',st:['2 года','2 года','2 года'],pk:[],aw:[]},
+{n:'Иванова Анастасия Юрьевна',g:['nach'],p:'Учитель начальных классов',ph:'727520',ed:'средне-профессиональное',sp:'учитель начальных классов',q:'',st:['2 года','2 года','2 года'],pk:[],aw:[]},
+{n:'Иванова Лариса Робиковна',g:['nach'],p:'Учитель начальных классов',ph:'15559',ed:'высшее',sp:'44.03.01 Педагогическое образование',q:'Высшая',st:['37 лет','37 лет','37 лет'],pk:[[2022,'Начальные классы','Формирование и оценивание функциональной грамотности школьников (PISA), +16 ч ОВЗ','КИУ им. В. Г. Тимирясова']],aw:['Почётные грамоты ГУО, 1999, 2004','Почётная грамота МО «Нижнекамский муниципальный район» РТ, 2023','Грамота «Эффективно работающий учитель-предметник», 2008','Грант «Наш лучший учитель», 2013','Сертификат эксперта республиканского конкурса «Юный профессионал», 2021, 2022','Благодарность за проведение ВПР в 4 классах, 2021']},
+{n:'Мезина Людмила Александровна',g:['nach'],p:'Учитель начальных классов',ph:'6775',ed:'высшее',sp:'учитель начальных классов',q:'Высшая',st:['39 лет','39 лет','39 лет'],pk:[[2022,'Начальные классы','Формирование и оценивание функциональной грамотности школьников (PISA), +16 ч ОВЗ','КИУ им. В. Г. Тимирясова']],aw:['Почётная грамота ГУО, 2001','Почётная грамота МО «Нижнекамский муниципальный район» РТ, 2007','Победитель конкурса «Гордость школы», 2006, 2007, 2008, 2012','Нагрудный знак «За заслуги в образовании», 2017','Почётная грамота Министерства просвещения РФ, 2022']},
+{n:'Мухаметшина Рената Ришатовна',g:['nach'],p:'Учитель начальных классов',ph:'753885',ed:'неполное высшее',sp:'учитель начальных классов',q:'',st:['1 год','1 год',''],pk:[],aw:[]},
+{n:'Набиуллина Татьяна Юрьевна',g:['nach'],p:'Учитель начальных классов',ph:'4770',ed:'высшее',sp:'учитель начальных классов',q:'Наставник',st:['37 лет','37 лет','37 лет'],pk:[[2024,'Начальные классы','Совершенствование компетентности учителей начальных классов по формированию функциональной грамотности в условиях обновлённых ФГОС НОО','Нижнекамский педагогический колледж']],aw:['Почётная грамота городского управления образования, 2005','Диплом I степени конкурса «Творческая панорама — 2008»','Участник Всероссийского конкурса «Современный классный руководитель», 2008','Участник фестиваля «Открытый урок», 2009','Победитель конкурса «Гордость школы», 2009, 2012','Участник конкурса «Учитель года — 2009»']},
+{n:'Сорокина Татьяна Николаевна',g:['nach'],p:'Учитель начальных классов',ph:'636377',ed:'высшее',sp:'учитель русского языка и литературы',q:'Первая',st:['20 лет','6 лет','6 лет'],pk:[[2023,'Начальные классы','Организация работы с обучающимися с ОВЗ в соответствии с ФГОС','Центр «Луч знаний»']],aw:['Благодарственное письмо за организацию Стахеевского фестиваля «Верую», 2023']},
+{n:'Демидов Кирилл Сергеевич',g:['nach'],p:'Учитель начальных классов',ph:'636670',ed:'средне-профессиональное',sp:'учитель начальных классов',q:'Первая',st:['3 года','3 года','3 года'],pk:[[2023,'Начальные классы','Адаптированная основная общеобразовательная программа: особенности реализации в соответствии с обновлённым ФГОС НОО','ИРО РТ']],aw:[]},
+{n:'Буслаева Анастасия Ивановна',g:['spec'],p:'Педагог-организатор',ph:'750928',ed:'средне-профессиональное',sp:'преподавание в начальных классах',q:'',st:['4 года','1 год','2 года'],pk:[],aw:[]},
+{n:'Харизова Любовь Вениаминовна',g:['spec'],p:'Педагог-психолог',ph:'11491',ed:'высшее',sp:'психолог, преподаватель психологии',q:'Первая',st:['48 лет','40 лет','36 лет'],pk:[[2016,'Педагогика и психология','Организационные и методические основы деятельности школьных психологических служб и центров сопровождения','ИРО РТ']],aw:['Грамота министра образования РТ, 1993','Диплом лауреата конкурса на грант главы НМР в номинации «Человек науки», 2006','Нагрудный знак «За заслуги в образовании», 2011','Грамота Министерства образования и науки России, 2016','Нагрудный знак «Почётный работник воспитания и просвещения РФ», 2020']},
+{n:'Прокофьева Надежда Алексеевна',g:['spec'],p:'Учитель-логопед',ph:'6463',ed:'высшее',sp:'социолог, преподаватель социологии',q:'Первая',st:['44 года','40 лет','4 года'],pk:[[2013,'Курс по выбору','Совершенствование профессиональных и управленческих компетентностей в условиях ФГОС','НИСПТиР, Набережные Челны']],aw:['Почётные грамоты городского управления образования, 2003, 2014','Благодарственное письмо главы администрации НМР, 2005','Грамота за 1 место в городском конкурсе социальных проектов («Клуб шефской помощи»), 2010','Почётная грамота республиканского комитета профсоюза, 2015','Грамота главы МО «Нижнекамский муниципальный район», 2018']},
+{n:'Коновалова Нина Витальевна',g:['spec'],p:'Педагог-библиотекарь',ph:'34712',ed:'высшее',sp:'библиотекарь-библиограф высшей квалификации',q:'Высшая',st:['44 года','14 лет','14 лет'],pk:[[2017,'Курс по выбору','Инновационная деятельность педагога-библиотекаря в условиях развития информационных технологий и реализации ФГОС','НГПУ']],aw:['Абсолютный победитель республиканского конкурса «Лучший школьный библиотекарь — 2026» (номинация «Лучший городской школьный библиотекарь»)','Грамота Министерства культуры Татарстана, 1991','Почётная грамота Министерства образования и науки РТ, 2007','Диплом III степени Всероссийского конкурса «Юность, наука, культура», 2011','Многократный победитель школьной НПК «Начало большого пути», 2006–2018','Благодарственные письма за подготовку призёров конференции им. С. С. Молодцова, 2007–2018']},
+{n:'Вагапова Регина Равилевна',g:['spec'],p:'Социальный педагог · советник директора по воспитанию',ph:'753339',ed:'высшее',sp:'педагогическое образование',q:'',st:['1 год','','1 год'],pk:[],aw:[]},
+{n:'Каранаева Елена Алексеевна',g:['dop'],p:'Педагог дополнительного образования (физкультурно-спортивное направление)',ph:'595354',ed:'высшее',sp:'специалист по физической культуре и спорту',q:'Высшая',st:['34 года','25 лет','19 лет'],pk:[[2019,'Педагогика','Методика организации инновационной деятельности дополнительного образования в условиях ФГОС/ФГТ','НГПУ, ИДПО']],aw:['Почётная грамота городского управления образования, 2018','Почётная грамота республиканского комитета профсоюза, 2018','Почётная грамота главы Нижнекамского муниципального района, 2023']},
+{n:'Корноухова Эльмира Борисовна',g:['dop'],p:'Педагог дополнительного образования · руководитель театра «Вообрази»',ph:'688988',ed:'высшее',sp:'социально-культурная деятельность и народное художественное творчество',q:'Высшая',st:['34 года','34 года','33 года'],pk:[['','Современный театр','Практическая деятельность педагогов допобразования в условиях обновлённых ФГОС НОО и ООО (72 ч)','КИУ им. В. Г. Тимирясова']],aw:['Почётная грамота городского управления образования, 2001','Почётная грамота республиканского комитета профсоюза, 2012','Благодарственное письмо руководителя Исполнительного комитета НМР, 2022','Нагрудный знак «За заслуги в образовании» МОиН РТ, 2026']}
+];
+
+/* ================= ДОКУМЕНТЫ =================
+   [название, файл] — кликабельно; просто строка — справочно, без ссылки на старый сайт */
+const DOCS=[
+{t:'Учредительные документы и лицензия',items:[
+['Устав школы (редакция 17.07.2021)','УСТАВ 17_07_2021г_compressed (1).pdf'],
+['Выписка из реестра лицензий на образовательную деятельность','http://islod.obrnadzor.gov.ru/rlic/details/61508c4d-4a7b-40e4-8cd3-c8079cd0eaf8/'],
+['Выписка из реестра государственной аккредитации','http://islod.obrnadzor.gov.ru/accredreestr/details/614689b1-eee7-2913-a9ac-9d797cfc8848/1/'],
+['Свидетельство о государственной аккредитации','Свидетельство о гос_ аккредитации.pdf'],
+['Программа развития школы на 2026–2029 годы','Программа развития 2026-2029.pdf'],
+'Коллективный договор',
+'Правила внутреннего трудового распорядка',
+'Положение о школьной форме']},
+{t:'Локальные нормативные акты',items:[
+['Положение о Совете по профилактике безнадзорности и правонарушений (2026)','Положение о Совете по профилактики 2026 (1).pdf'],
+['Положение о пропускном и внутриобъектовом режимах','пропускной режим.pdf'],
+['Положение об обеспечении пожарной безопасности','по обеспечению пожарной безопасности (1).pdf'],
+['Положение о добровольной пожарной дружине','ДПД.pdf'],
+['Положение о проведении учебной эвакуации','Положение об учебной эвакуации.pdf'],
+['Положение об электронной информационно-образовательной среде (2026)','Положение об ЭИОС 2026.pdf'],
+['Положение об общем собрании работников','231_ Положение об общем собрании (2).pdf'],
+['Положение о педагогическом совете','230_ Положение о пед совете (2).pdf'],
+['Положение об организации питания','питание (1).pdf'],
+['Правила приёма, перевода, выбытия и отчисления обучающихся (2026)','_ложение о приеме 2026.pdf'],
+['Положение о языке образования и изучении родных языков','о языках.pdf'],
+['Порядок ведения и хранения личных дел учащихся','160_ Положение о ведении личных дел обучающихся.pdf'],
+['Положение о текущем контроле и промежуточной аттестации (2023)','Положение о текущей и промежуточной аттестации 2023.pdf'],
+['Положение об индивидуальном проекте и его защите','236_ Положение о проектной деятельности(1).pdf'],
+'Режим занятий обучающихся',
+'Формы, периодичность и порядок текущего контроля',
+'Порядок перевода, отчисления и восстановления',
+'Порядок возникновения и прекращения образовательных отношений']},
+{t:'Образование: программы, планы, оценивание',items:[
+['Реализуемые образовательные программы НОО','2 Реализуемые образовательные программы ООО(1).pdf'],
+['Учебный план НОО на 2026–2027 уч. год','УП НОО 2026_1 (1).pdf'],
+['План внеурочной деятельности на 2026–2027 уч. год','план работы (2).pdf'],
+['Система оценивания планируемых результатов НОО','Система оценивания (3)_compressed(2).pdf'],
+['Характеристика условий реализации ФОП НОО','Характеристика условий реализации ФОП НОО.docx'],
+['Реализуемые образовательные программы ООО','2 Реализуемые образовательные программы ООО (1).pdf'],
+['Учебный план ООО на 2026–2027 уч. год','УП ООО 2026 1(1)(1).pdf'],
+['Система оценки планируемых результатов ООО','Система оценки планируемых результатов ООП ООО средней школы №15.pdf'],
+['Характеристика условий реализации ФОП ООО','6 Характеристика условий реализации ФОП ООО (1).pdf'],
+['Реализуемые образовательные программы СОО','2 Реализуемые образовательные программы СОО (1).pdf'],
+['Учебный план СОО на 2026–2027 уч. год','УП СОО 2026 1 (1) (1).pdf'],
+['Система оценки планируемых результатов СОО','7 система оценки достижений, планируемых результатов освоения ФОП СОО.pdf'],
+['Характеристика условий реализации ФОП СОО','6 Характеристика условий реализации ФОП СОО.pdf'],
+['ФГОС общего образования (edsoo.ru)','https://edsoo.ru/normativnye-dokumenty/'],
+['ФГОС НОО обучающихся с ОВЗ (2014)','#2159/2 ФГОС ОВЗ.pdf'],
+['ФГОС образования обучающихся с интеллектуальными нарушениями','#2159/3 ФГОС умственн_ отсталость, интеллект наруш.pdf'],
+['ФГОС дошкольного образования','#2159/1 ФГОС дошкольного образования.pdf'],
+'Рабочие программы по предметам — НОО',
+'Рабочие программы по предметам — ООО',
+'Рабочие программы по предметам — СОО',
+'Календарный учебный график',
+'График оценочных процедур',
+'План воспитательной работы']},
+{t:'Отчёты и самообследование',items:[
+['Отчёт о самообследовании за 2021 год','самообследование 2021.pdf'],
+['Отчёт о самообследовании за 2022 год','1 самообследование 2023.docx'],
+['Отчёт о самообследовании за 2023 год','самообследование 2023.pdf'],
+['Отчёт о самообследовании за 2024 год','самообследование 2024.pdf'],
+['Отчёт о самообследовании за 2025 год','СОШ 15_ самообследование 2025.pdf'],
+'Форма ОО-1',
+'Предписания органов государственного контроля (надзора)']},
+{t:'Финансово-хозяйственная деятельность',items:[
+['План ФХД на 2019 год','ПФХД на 2019 год.pdf'],
+['План ФХД на 2020 год','План финансово-хозяйственной деятельности на 2020 год.pdf'],
+['План ФХД на 2021 год','ПФХД 2021г.pdf'],
+['План ФХД за 2021 год (от 31.12.2021)','План финансово-хозяйственной деятельности за 2021 год(1).pdf'],
+['План ФХД на 2022 год','ПФХД 2022.pdf'],
+['План ФХД на 2023 год','План фин_-хоз_ деятельности 2023.pdf'],
+['План ФХД на 2024 год','План фин_-хоз_ деятельности 2024.pdf'],
+['План ФХД на 2025 год','ПФХД 2025(1).pdf'],
+['Муниципальное задание на 2024 год','Муниципальное задание 2024 год(1).pdf'],
+['Муниципальное задание на 2025 год','Мун_задание 2025.pdf'],
+['Муниципальное задание на 2026 год','Мун_задание 2026.pdf'],
+['Отчёт по муниципальному заданию за 2025 год','Отчет по мун_ заданию 2025 год.pdf'],
+['Отчёт о движении денежных средств за 2021 год','Отчет о движении денежных средств учреждения за 2021 год.pdf'],
+['Отчёт о движении денежных средств на 01.01.2026','Отчет о движ_денеж_ сред_ на 1 января 2026.pdf'],
+['Отчёт о результатах деятельности и использовании имущества за 2021 год','Отчет о результатах деятельности муниципального учреждения и об использовании закрепленного за ним муниципального имущества за 2021 год.pdf'],
+['Отчёт о результатах деятельности за 2023 год','Отчет о результатах гос_ учреждения об использ закрепленного имущества 2023.pdf'],
+['Отчёт о результатах деятельности за 2024 год','Отчет о результатах гос_ учреждения об использ закрепленного имущества 2024.pdf'],
+['Отчёт о результатах деятельности за 2025 год','Отчет о результатах гос_ учреждения об использ закрепленного имущества 2025_compressed.pdf'],
+'Объём образовательной деятельности за счёт бюджетных ассигнований',
+'Поступление и расходование финансовых и материальных средств']},
+{t:'Платные образовательные услуги',items:[
+['Положение об оказании платных дополнительных услуг','Положение о платных услуг 30_10_25.doc'],
+['Договор на оказание платных услуг','Договор платные услуги.pdf'],
+['Стоимость платных услуг на 2025–2026 уч. год','стоимость пл_ доп услуг.pdf']]},
+{t:'Организация питания',items:[
+['Положение об организации питания учащихся','питание (1)(1).pdf'],
+['Комиссия по контролю качества питания (с участием родителей)','Положение о контроле питания 2023(1).docx'],
+['Примерное 12-дневное меню — начальная школа','млад__compressed (1)(1).pdf'],
+['Примерное 12-дневное меню — старшие классы','Стар_город-1.pdf'],
+['Примерное меню для лагеря','для лагеря(1).pdf'],
+['Квитанция на оплату питания','Квитанция на питание по новым реквизитам.docx'],
+['Постановление №994 от 31.08.2026 (с 01.09.2026)','Постановление № 994 от 31_08_2026г_ с 01_09_2026г_ Общее.pdf'],
+['Постановление №1246 от 26.10.2026 — меры соцподдержки','Пост_1248_compressed.pdf'],
+['Постановление №718 от 31.07.2023 — бесплатное питание','Постанов по пит с 1 сентября 2023 718 от 31_07_2023(1).pdf'],
+['Положение о питании учащихся из социально незащищённых семей','положение(1).pdf']]},
+{t:'Доступная среда и оснащение',items:[
+['Паспорт доступности','Паспорт.pdf'],
+['Акт обследования','АКТ_compressed (1).pdf'],
+['Обеспеченность оборудованными учебными помещениями','Обеспеченность учебных помещений сош 15.pdf'],
+'Электронные образовательные ресурсы обучающихся',
+'Информация о жилых помещениях и общежитиях']},
+{t:'Приём, вакантные места, поддержка',items:[
+['Количество вакантных мест на 11.08.2026','Количество.pdf'],
+['Количество вакантных мест на 01.09.2025','Количество вакантных мест на 2025-2026г(2).docx'],
+['Количество вакантных мест (январь 2026)','Количество вакантных мест на 2025-2026г (1).docx'],
+['Заявление на зачисление в 1 класс','Заявление на зачисление(1)(1).pdf'],
+['Организации, тестирующие знание русского языка','Приложение Тестирующие организации(1).pdf'],
+['Стипендии и меры социальной поддержки обучающихся','Информация о степендии и меры поддержки обучающихся (пдф).pdf']]}
+];
+
+/* ================= РОУТЕР ================= */
+const ROUTES=['home','about','teachers','docs','students','staff','contacts'];
+let countersDone=false;
+function go(r){
+  if(!ROUTES.includes(r)) r='home';
+  $$('.page').forEach(p=>p.classList.remove('on'));
+  const pg=$('#p-'+r); pg.classList.add('on');
+  $$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+  window.scrollTo({top:0,behavior:'auto'});
+  pg.querySelectorAll('.rv').forEach(el=>el.classList.remove('in'));
+  requestAnimationFrame(()=>pg.querySelectorAll('.rv').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),Math.min(i*45,380))));
+  if(r==='home'&&!countersDone){countersDone=true;$$('.cnt').forEach(animCount);}
+  closeMenu();
+}
+function route(){go(location.hash.replace('#/','')||'home');}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-sub]');
+  if(a){const r=(a.getAttribute('href')||'').replace('#/','');setTimeout(()=>{const pg=$('#p-'+r);const b=pg&&pg.querySelector('[data-s="'+a.dataset.sub+'"]');if(b)showSub(pg,b);},30);}
+});
+function showSub(pg,btn){
+  pg.querySelectorAll('.subtabs button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  pg.querySelectorAll('.sub').forEach(s=>s.classList.remove('on'));
+  const s=pg.querySelector('#'+btn.dataset.s); if(s)s.classList.add('on');
+  s&&s.querySelectorAll('.rv').forEach((el,i)=>{el.classList.remove('in');setTimeout(()=>el.classList.add('in'),60+i*45);});
+}
+$$('.subtabs').forEach(bar=>bar.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  showSub(b.closest('.page'),b);
+}));
+
+/* ================= ПЕДАГОГИ: рендер ================= */
+let tFilter='all', tQuery='';
+const chipsBox=$('#tchips');
+chipsBox.innerHTML='<button class="chip on" data-g="all">Все</button>'+Object.entries(GROUPS).map(([k,v])=>`<button class="chip" data-g="${k}">${v}</button>`).join('');
+chipsBox.addEventListener('click',e=>{
+  const c=e.target.closest('.chip'); if(!c)return;
+  $$('#tchips .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on');
+  tFilter=c.dataset.g; renderT();
+});
+$('#tsearch').addEventListener('input',e=>{tQuery=e.target.value.toLowerCase().trim();renderT();});
+function qBadge(q){
+  if(q==='Высшая')return '<span class="badge g">Высшая категория</span>';
+  if(q==='Первая')return '<span class="badge gr">Первая категория</span>';
+  if(q==='Наставник')return '<span class="badge g">Педагог-наставник</span>';
+  return '<span class="badge n">Без категории</span>';
+}
+function avaHTML(t,cls){
+  const img=t.ph?`<img src="img/${t.ph}.jpg" data-fb="https://edu.tatar.ru/upload/anketas/${t.ph}.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="${ONERR}">`:'';
+  return `<span class="${cls}">${initials(t.n)}${img}</span>`;
+}
+function renderT(){
+  const list=T.filter(t=>(tFilter==='all'||t.g.includes(tFilter))&&(!tQuery||(t.n+' '+t.p+' '+t.sp).toLowerCase().includes(tQuery)));
+  $('#tcount').textContent='Найдено: '+list.length+' из '+T.length;
+  $('#tgrid').innerHTML=list.map((t,i)=>`
+    <button class="tcard rv in" style="transition-delay:${Math.min(i*25,280)}ms" data-i="${T.indexOf(t)}">
+      ${avaHTML(t,'tava')}
+      <span><b>${t.n}</b><span class="pos">${t.p}</span>
+      <span class="bb">${qBadge(t.q)}${t.st[1]?`<span class="badge">стаж ${t.st[1]}</span>`:''}</span></span>
+    </button>`).join('')||'<p class="muted">Никого не нашлось — попробуйте другой запрос.</p>';
+}
+renderT();
+$('#tgrid').addEventListener('click',e=>{
+  const c=e.target.closest('.tcard'); if(c)openT(+c.dataset.i);
+});
+function openT(i){
+  const t=T[i];
+  const rows=[['Образование',t.ed],['Специальность по диплому',t.sp],['Общий стаж',t.st[0]],['Педагогический стаж',t.st[1]],['Стаж в должности',t.st[2]]].filter(r=>r[1]);
+  const pk=t.pk.filter(c=>c[1]||c[2]).map(c=>`<div class="pkitem"><b>${c[0]?c[0]+' · ':''}${c[1]||'Повышение квалификации'}</b>${c[2]?'<br>'+esc(c[2]):''}${c[3]?'<small>'+esc(c[3])+'</small>':''}</div>`).join('');
+  const aw=t.aw.length?`<div class="msec"><h4>Награды и звания</h4><ul class="awlist">${t.aw.map(a=>'<li>'+esc(a)+'</li>').join('')}</ul></div>`:'';
+  $('#mbody').innerHTML=`
+    <div class="mtop">${avaHTML(t,'tava')}<div><h3>${t.n}</h3><div class="pos">${t.p}</div>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${qBadge(t.q)}${t.g.map(g=>`<span class="badge">${GROUPS[g]}</span>`).join('')}</div></div></div>
+    ${t.extra?`<div class="note">${t.extra}</div>`:''}
+    <div class="msec"><h4>Сведения</h4>${rows.map(r=>`<div class="mrow"><span class="k">${r[0]}</span><span class="v">${esc(r[1])}</span></div>`).join('')||'<p class="muted" style="font-size:14px">Данные уточняются.</p>'}</div>
+    ${pk?`<div class="msec"><h4>Повышение квалификации</h4>${pk}</div>`:''}
+    ${aw}`;
+  $('#modal').classList.add('op');document.body.classList.add('lock');
+}
+function closeM(){$('#modal').classList.remove('op');document.body.classList.remove('lock');}
+$('#mbg').addEventListener('click',closeM);
+$('#mclose').addEventListener('click',closeM);
+
+/* Руководство */
+$('#leaders').innerHTML=T.filter(t=>t.g.includes('adm')).map(t=>`
+  <div class="lcard rv lift">${avaHTML(t,'ava')}
+    <div><b>${t.n}</b><div class="pos">${t.p}</div>
+    <small>${t.q?(t.q==='Наставник'?'Статус: педагог-наставник':'Категория: '+QW[t.q]):'Без квалификационной категории'}${t.st[1]?' · педстаж '+t.st[1]:''}</small>
+    ${t.extra?`<small>${t.extra}</small>`:''}</div>
+  </div>`).join('');
+
+/* ================= ДОКУМЕНТЫ ================= */
+function fico(ref){
+  if(/^https?:/.test(ref))return '<span class="fico www">WWW</span>';
+  const ext=ref.split('.').pop().toLowerCase();
+  if(ext==='pdf')return '<span class="fico pdf">PDF</span>';
+  if(ext==='doc'||ext==='docx')return '<span class="fico doc">DOC</span>';
+  if(ext==='xls'||ext==='xlsx')return '<span class="fico xls">XLS</span>';
+  if(ext==='jpg'||ext==='png')return '<span class="fico www">IMG</span>';
+  return '<span class="fico www">FILE</span>';
+}
+$('#docsbox').innerHTML=DOCS.map(g=>`
+  <div class="card dgroup rv"><h3>${g.t}</h3><div class="gn">${g.items.length} позиций</div>
+  ${g.items.map(it=>{
+    if(typeof it==='string') return `<div class="drow ref"><span class="fico www">•</span><span class="nm">${it}</span><span class="acts"><span class="badge n">справочно</span></span></div>`;
+    return `<div class="drow">${fico(it[1])}<span class="nm">${it[0]}</span><span class="acts">
+      <a class="lnk" href="${U(it[1])}" target="_blank" rel="noopener">Открыть ↗</a>
+    </span></div>`;}).join('')}
+  </div>`).join('');
+
+/* Газета */
+const GAZ=[['Выпуск №1','газета №1.pdf'],['Выпуск №2','газета №2 полная версия в печать.pdf'],['Выпуск №3 — новогодний','газета №3 Новогодний выпуск.pdf'],['Выпуск №4','газета №4 полная версия_.pdf'],['Выпуск №5 (2025)','газета №1 2025 на сайт.pdf'],['Выпуск №2 (2026) — неделя русского языка','Газета № 2 Неделя русского языка_organized (2) (1).pdf'],['Выпуск №3 (2026)','газета №3 2026_removed.pdf']];
+$('#gazeta').innerHTML=GAZ.map(g=>`<li><a data-u="${g[1]}">${g[0]} (PDF)</a></li>`).join('');
+$$('[data-u]').forEach(a=>{a.href=U(a.dataset.u);a.target='_blank';a.rel='noopener';});
+
+/* ================= ТЕМА / ПАЛИТРЫ / НАСТРОЙКИ ================= */
+const root=document.documentElement;
+function theme(t){root.dataset.theme=t;$('#iMoon').style.display=t==='dark'?'none':'';$('#iSun').style.display=t==='dark'?'':'none';localStorage.setItem('s15theme',t);}
+theme(localStorage.getItem('s15theme')||'light');
+$('#themeBtn').addEventListener('click',()=>theme(root.dataset.theme==='dark'?'light':'dark'));
+
+const PALS={
+  classic:{n:'Классическая',g:['#2f6690','#4a89b8']},
+  emerald:{n:'Изумрудная',g:['#2e7d5b','#4ca378']},
+  warm:{n:'Тёплая',g:['#a8623c','#c98a5e']},
+  violet:{n:'Фиолетовая',g:['#6d5aa8','#8f7cc9']},
+  graphite:{n:'Графитовая',g:['#4a5568','#718096']}
+};
+$('#pals').innerHTML=Object.entries(PALS).map(([k,v])=>`<button class="pal" data-p="${k}"><i style="background:linear-gradient(135deg,${v.g[0]},${v.g[1]})"></i>${v.n}</button>`).join('');
+function palette(p){root.dataset.palette=p;localStorage.setItem('s15pal',p);$$('.pal').forEach(b=>b.classList.toggle('on',b.dataset.p===p));}
+palette(localStorage.getItem('s15pal')||'classic');
+$('#pals').addEventListener('click',e=>{const b=e.target.closest('.pal');if(b)palette(b.dataset.p);});
+$('#resetBtn').addEventListener('click',()=>{palette('classic');theme('light');toast('Оформление сброшено');});
+
+/* Секретные настройки: 5 кликов по лого */
+let clicks=0,clickT;
+$('#logo').addEventListener('click',()=>{
+  clicks++;clearTimeout(clickT);clickT=setTimeout(()=>clicks=0,1600);
+  const b=$('#logo b');b.style.transform='scale(.88)';setTimeout(()=>b.style.transform='',130);
+  if(clicks>=5){clicks=0;$('#settings').classList.add('op');document.body.classList.add('lock');}
+});
+function closeS(){$('#settings').classList.remove('op');document.body.classList.remove('lock');}
+$('#sbg').addEventListener('click',closeS);
+$('#sclose').addEventListener('click',closeS);
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();closeS();closeMenu();}});
+
+/* Проверка фото */
+$('#chkBtn').addEventListener('click',()=>{
+  const res=$('#chkRes');res.innerHTML='<p class="muted" style="font-size:13px;margin-top:12px">Проверяю…</p>';
+  const list=T.filter(t=>t.ph);
+  let done=0,ok=0,schoolDone=false,schoolOk=false;const missing=[];
+  const grid=document.createElement('div');grid.className='chk';
+  function render(){
+    if(done<list.length||!schoolDone)return;
+    res.innerHTML='';
+    const p=document.createElement('p');p.style.cssText='font-size:13px;margin-top:12px';
+    p.innerHTML='<b style="color:'+(missing.length?'var(--gold)':'var(--green)')+'">Педагоги: '+ok+' из '+list.length+'</b> · фото школы: '+(schoolOk?'✓ доступно':'✗ нет доступа');
+    res.appendChild(p);res.appendChild(grid);
+    if(missing.length){const m=document.createElement('p');m.style.cssText='font-size:12.5px;color:var(--muted);margin-top:10px';m.textContent='Нет файлов: '+missing.join(', ');res.appendChild(m);}
+    else{const m=document.createElement('p');m.style.cssText='font-size:12.5px;color:var(--green);margin-top:10px';m.textContent='Все фото педагогов на месте ✓';res.appendChild(m);}
+  }
+  list.forEach(t=>{
+    const cell=document.createElement('div');cell.className='it';cell.title=t.n;
+    const im=new Image();
+    im.onload=()=>{ok++;done++;render();};
+    im.onerror=()=>{missing.push(t.n);cell.classList.add('bad');cell.textContent=initials(t.n);done++;render();};
+    im.src='img/'+t.ph+'.jpg';
+    cell.appendChild(im);grid.appendChild(cell);
+  });
+  const sim=new Image();
+  sim.onload=()=>{schoolOk=true;schoolDone=true;render();};
+  sim.onerror=()=>{schoolOk=false;schoolDone=true;render();};
+  sim.src=SCHOOL_URL;
+});
+
+/* ================= ШАПКА / СЧЁТЧИКИ / КОПИРОВАНИЕ ================= */
+const tabs=$('#tabs'),burger=$('#burger');
+function closeMenu(){tabs.classList.remove('op');burger.classList.remove('op');}
+burger.addEventListener('click',()=>{tabs.classList.toggle('op');burger.classList.toggle('op');});
+addEventListener('scroll',()=>$('#hdr').classList.toggle('sc',scrollY>8),{passive:true});
+function animCount(el){
+  const target=+el.dataset.t,dur=1200,t0=performance.now();
+  const step=now=>{const p=Math.min((now-t0)/dur,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3))).toLocaleString('ru-RU');if(p<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);
+}
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('sh');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('sh'),2000);}
+$$('.cpy').forEach(b=>b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.c);}
+  catch(e){const ta=document.createElement('textarea');ta.value=b.dataset.c;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+  toast('Скопировано ✓');
+}));
+$('#yr').textContent=new Date().getFullYear();
+route();
+</script>
+</body>
+</html>
