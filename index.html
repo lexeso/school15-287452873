@@ -119,7 +119,7 @@ header.sc{box-shadow:var(--sh)}
 .hero{padding:38px 0 32px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--soft) 0%,transparent 100%)}
 .hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
 .hero h1{font-size:clamp(27px,4vw,42px);font-weight:800;margin:0 0 14px;letter-spacing:-.3px}
-.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;color:var(--acc)}
 .hero .lead{color:var(--muted);font-size:15.5px;max-width:520px;margin-bottom:24px}
 .hcta{display:flex;gap:12px;flex-wrap:wrap}
 .hphoto{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh2);aspect-ratio:16/9;background:var(--card2)}
@@ -127,7 +127,7 @@ header.sc{box-shadow:var(--sh)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh);margin:30px 0}
 .stat{padding:20px;text-align:center;border-right:1px solid var(--line)}
 .stat:last-child{border:none}
-.stat b{font-size:clamp(23px,3vw,32px);font-weight:800;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat b{font-size:clamp(23px,3vw,32px);font-weight:800;display:block;color:var(--acc)}
 .stat span{font-size:13px;color:var(--muted);font-weight:500}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:7px;transition:.2s}
@@ -193,6 +193,7 @@ table.tbl th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:
 .dgroup{margin-bottom:20px}
 .dgroup h3{font-size:16px;margin-bottom:4px}
 .dgroup .gn{font-size:13px;color:var(--muted);margin-bottom:10px}
+.dgroup .gn a{color:var(--acc);font-weight:600}
 .drow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;flex-wrap:wrap}
 .drow:last-child{border:none}
 .drow.ref .nm{color:var(--muted);font-weight:500}
@@ -306,7 +307,7 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:40px 0 24
   .search input{font-size:16px}
   .chips,.subtabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
   .chips::-webkit-scrollbar,.subtabs::-webkit-scrollbar{display:none}
-  .map{min-height:280px}
+  .map{min-height:300px;aspect-ratio:auto;height:340px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -519,7 +520,14 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:40px 0 24
 <section class="page" id="p-docs">
   <div class="wrap">
     <div class="phead"><span class="eye">Документы</span><h1>Документы школы</h1><p>Устав, локальные акты, образовательные программы, отчёты и финансовая деятельность.</p></div>
-    <div class="note rv">Для каждого документа две кнопки: <b>«Файл»</b> — прямое скачивание (PDF/DOC/XLS); <b>«Официальная страница»</b> — страница портала, где этот документ опубликован (всегда работает).</p>
+    <div class="toolbar rv">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="dsearch" type="text" placeholder="Поиск по названию документа…" aria-label="Поиск документов">
+      </div>
+    </div>
+    <div class="tcount" id="dcount"></div>
+    <div class="note rv">У каждого документа две кнопки: <b>«Файл»</b> — прямое скачивание (PDF / DOC / XLS), и <b>«Официальная страница»</b> — страница портала, где документ опубликован (работает всегда, если файл не открылся).</div>
     <div id="docsbox" class="pad"></div>
   </div>
 </section>
@@ -667,7 +675,7 @@ footer{border-top:1px solid var(--line);background:var(--card);padding:40px 0 24
         </div>
       </div>
       <div class="map rv">
-        <iframe src="https://yandex.ru/map-widget/v1/?text=Нижнекамск%2C%20улица%20Кайманова%2C%204&z=17" title="Школа №15 на карте" loading="lazy" allowfullscreen></iframe>
+        <iframe id="mapframe" src="https://yandex.ru/map-widget/v1/?text=Нижнекамск%2C%20улица%20Кайманова%2C%204&z=17" title="Школа №15 на карте" allowfullscreen></iframe>
         <a class="btn pri sm" href="https://yandex.ru/maps/?text=Нижнекамск%2C%20улица%20Кайманова%2C%204" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
       </div>
     </div>
@@ -788,12 +796,12 @@ const T=[
 ];
 
 /* ================= ДОКУМЕНТЫ =================
-   Каждая группа: {t: название, src: страница-источник группы на портале, items: [...]}
-   items: [название, файл] — документ; опционально третьим элементом — конкретная страница документа.
-   Строка без массива — справочно.
+   Группа: {t, src (страница раздела на портале), items}
+   item: [название, файл, страница-документа?] или строка (справочно)
+   Имена файлов — точные копии с портала, без изменений.
 */
 const DOCS=[
-{t:'Учредительные документы и лицензия', src:'page5453397.htm', items:[
+{t:'Учредительные документы и лицензия',src:'page5453397.htm',items:[
 ['Устав школы (редакция 17.07.2021)','УСТАВ 17_07_2021г_compressed (1).pdf','page5453401.htm'],
 ['Выписка из реестра лицензий на образовательную деятельность','http://islod.obrnadzor.gov.ru/rlic/details/61508c4d-4a7b-40e4-8cd3-c8079cd0eaf8/'],
 ['Выписка из реестра государственной аккредитации','http://islod.obrnadzor.gov.ru/accredreestr/details/614689b1-eee7-2913-a9ac-9d797cfc8848/1/'],
@@ -802,7 +810,7 @@ const DOCS=[
 ['Коллективный договор','Коллективный договор между работниками и работодателем МБОУ "Средняя общеобразовательная школа №15 с углубленным изучением отдельных предметов" на 2026-2028 гг.(1).pdf','page5453432.htm'],
 ['Правила внутреннего трудового распорядка','Правила внутреннего трудового распорядка(1).pdf','page5453430.htm'],
 ['Положение о школьной форме','Положение о школьной форме.pdf','page5453428.htm']]},
-{t:'Локальные нормативные акты', src:'page5454144.htm', items:[
+{t:'Локальные нормативные акты',src:'page5454144.htm',items:[
 ['Положение о Совете по профилактике безнадзорности и правонарушений (2026)','Положение о Совете по профилактики 2026 (1).pdf'],
 ['Положение о пропускном и внутриобъектовом режимах','пропускной режим.pdf'],
 ['Положение об обеспечении пожарной безопасности','по обеспечению пожарной безопасности (1).pdf'],
@@ -817,10 +825,12 @@ const DOCS=[
 ['Порядок ведения и хранения личных дел учащихся','160_ Положение о ведении личных дел обучающихся.pdf'],
 ['Положение о текущем контроле и промежуточной аттестации (2023)','Положение о текущей и промежуточной аттестации 2023.pdf','page5539687.htm'],
 ['Положение об индивидуальном проекте и его защите','236_ Положение о проектной деятельности(1).pdf'],
+['Паспорт индивидуального проекта (форма)','Паспорт проекта.doc'],
+['Критерии оценивания индивидуального проекта','Критерии оценивания проекта.doc'],
 ['Режим занятий обучающихся','Режим занятий обучающихся.pdf','page5539679.htm'],
 ['Порядок перевода, отчисления и восстановления обучающихся','Порядок и основания перевода,отчисления и восстановления обучающихся.pdf','page5539866.htm'],
 ['Порядок возникновения и прекращения образовательных отношений','Порядок оформления возникновения, приостановления и прекращения отношений между школой и обучающимися.pdf','page5539854.htm']]},
-{t:'Образование: программы, планы, оценивание', src:'page5447598.htm', items:[
+{t:'Образование: программы, планы, оценивание',src:'page5447598.htm',items:[
 ['Реализуемые образовательные программы НОО','2 Реализуемые образовательные программы ООО(1).pdf','page5448320.htm'],
 ['Учебный план НОО на 2026–2027 уч. год','УП НОО 2026_1 (1).pdf','page5448320.htm'],
 ['План внеурочной деятельности на 2026–2027 уч. год','план работы (2).pdf','page5448320.htm'],
@@ -844,7 +854,7 @@ const DOCS=[
 ['Календарный учебный график','','page5448331.htm'],
 ['График оценочных процедур','','page5448335.htm'],
 ['План воспитательной работы','','page5888999.htm']]},
-{t:'Отчёты и самообследование', src:'page5453409.htm', items:[
+{t:'Отчёты и самообследование',src:'page5453409.htm',items:[
 ['Отчёт о самообследовании за 2021 год','самообследование 2021.pdf'],
 ['Отчёт о самообследовании за 2022 год','1 самообследование 2023.docx'],
 ['Отчёт о самообследовании за 2023 год','самообследование 2023.pdf'],
@@ -852,7 +862,7 @@ const DOCS=[
 ['Отчёт о самообследовании за 2025 год','СОШ 15_ самообследование 2025.pdf'],
 ['Форма ОО-1','','page5871450.htm'],
 ['Предписания органов государственного контроля (надзора)','','page5453403.htm']]},
-{t:'Финансово-хозяйственная деятельность', src:'page5462706.htm', items:[
+{t:'Финансово-хозяйственная деятельность',src:'page5462706.htm',items:[
 ['План ФХД на 2019 год','ПФХД на 2019 год.pdf'],
 ['План ФХД на 2020 год','План финансово-хозяйственной деятельности на 2020 год.pdf'],
 ['План ФХД на 2021 год','ПФХД 2021г.pdf'],
@@ -873,11 +883,11 @@ const DOCS=[
 ['Отчёт о результатах деятельности за 2025 год','Отчет о результатах гос_ учреждения об использ закрепленного имущества 2025_compressed.pdf'],
 ['Объём образовательной деятельности за счёт бюджетных ассигнований','','@finans'],
 ['Поступление и расходование финансовых и материальных средств','','@rachod']]},
-{t:'Платные образовательные услуги', src:'page5462704.htm', items:[
+{t:'Платные образовательные услуги',src:'page5462704.htm',items:[
 ['Положение об оказании платных дополнительных услуг','Положение о платных услуг 30_10_25.doc'],
 ['Договор на оказание платных услуг','Договор платные услуги.pdf'],
 ['Стоимость платных услуг на 2025–2026 уч. год','стоимость пл_ доп услуг.pdf']]},
-{t:'Организация питания', src:'page5462714.htm', items:[
+{t:'Организация питания',src:'page5462714.htm',items:[
 ['Положение об организации питания учащихся','питание (1)(1).pdf'],
 ['Комиссия по контролю качества питания (с участием родителей)','Положение о контроле питания 2023(1).docx'],
 ['Примерное 12-дневное меню — начальная школа','млад__compressed (1)(1).pdf'],
@@ -888,13 +898,13 @@ const DOCS=[
 ['Постановление №1246 от 26.10.2026 — меры соцподдержки','Пост_1248_compressed.pdf'],
 ['Постановление №718 от 31.07.2023 — бесплатное питание','Постанов по пит с 1 сентября 2023 718 от 31_07_2023(1).pdf'],
 ['Положение о питании учащихся из социально незащищённых семей','положение(1).pdf']]},
-{t:'Доступная среда и оснащение', src:'page5462660.htm', items:[
+{t:'Доступная среда и оснащение',src:'page5462660.htm',items:[
 ['Паспорт доступности','Паспорт.pdf','page5815437.htm'],
 ['Акт обследования','АКТ_compressed (1).pdf','page5815437.htm'],
 ['Обеспеченность оборудованными учебными помещениями','Обеспеченность учебных помещений сош 15.pdf','page5462676.htm'],
 ['Электронные образовательные ресурсы обучающихся','','page5462685.htm'],
 ['Информация о жилых помещениях и общежитиях','','page5462702.htm']]},
-{t:'Приём, вакантные места, поддержка', src:'page5462708.htm', items:[
+{t:'Приём, вакантные места, поддержка',src:'page5462708.htm',items:[
 ['Количество вакантных мест на 11.08.2026','Количество.pdf'],
 ['Количество вакантных мест на 01.09.2025','Количество вакантных мест на 2025-2026г(2).docx'],
 ['Количество вакантных мест (январь 2026)','Количество вакантных мест на 2025-2026г (1).docx'],
@@ -914,6 +924,10 @@ function go(r){
   pg.querySelectorAll('.rv').forEach(el=>el.classList.remove('in'));
   requestAnimationFrame(()=>pg.querySelectorAll('.rv').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),Math.min(i*45,380))));
   if(r==='home'&&!countersDone){countersDone=true;$$('.cnt').forEach(animCount);}
+  if(r==='contacts'){
+    const f=$('#mapframe');
+    if(f&&!f.dataset.fixed){f.dataset.fixed='1';const s=f.getAttribute('src');f.setAttribute('src','');f.setAttribute('src',s);}
+  }
   closeMenu();
 }
 function route(){go(location.hash.replace('#/','')||'home');}
@@ -934,6 +948,7 @@ $$('.subtabs').forEach(bar=>bar.addEventListener('click',e=>{
   showSub(b.closest('.page'),b);
 }));
 
+/* ================= ПЕДАГОГИ ================= */
 let tFilter='all', tQuery='';
 const chipsBox=$('#tchips');
 chipsBox.innerHTML='<button class="chip on" data-g="all">Все</button>'+Object.entries(GROUPS).map(([k,v])=>`<button class="chip" data-g="${k}">${v}</button>`).join('');
@@ -992,7 +1007,7 @@ $('#leaders').innerHTML=T.filter(t=>t.g.includes('adm')).map(t=>`
     ${t.extra?`<small>${t.extra}</small>`:''}</div>
   </div>`).join('');
 
-/* ================= ДОКУМЕНТЫ: рендер с двумя кнопками ================= */
+/* ================= ДОКУМЕНТЫ: рендер + поиск ================= */
 function fico(ref){
   if(/^https?:/.test(ref)||!ref) return '<span class="fico www">WWW</span>';
   const ext=ref.split('.').pop().toLowerCase();
@@ -1002,43 +1017,40 @@ function fico(ref){
   if(ext==='jpg'||ext==='png')return '<span class="fico www">IMG</span>';
   return '<span class="fico www">FILE</span>';
 }
-$('#docsbox').innerHTML=DOCS.map(g=>`
-  <div class="card dgroup rv">
-    <h3>${g.t}</h3>
-    <div class="gn">${g.items.length} позиций · <a href="${BASE}/nkamsk/sch15/${g.src}" target="_blank" rel="noopener" style="color:var(--acc);font-weight:600">все документы раздела на портале ↗</a></div>
-    ${g.items.map(it=>{
-      // Справочная строка (не массив)
-      if(typeof it==='string'){
-        return `<div class="drow ref">
-          <span class="fico www">•</span>
-          <span class="nm">${it}</span>
-          <span class="acts"><span class="badge n">справочно</span></span>
-        </div>`;
-      }
-      const [name, file, page]=it;
-      const hasFile = file && file.length>0;
-      const isExternal = /^https?:/.test(file);
-      // Кнопка "Файл": только если есть файл
-      let fileBtn = '';
-      if(hasFile){
-        fileBtn = `<a class="lnk" href="${U(file)}" target="_blank" rel="noopener">${isExternal?'Открыть':'Файл'} ↗</a>`;
-      }
-      // Кнопка "Официальная страница": если указана page у документа или есть src у группы
-      let pageBtn = '';
-      const pageRef = page || g.src;
-      if(pageRef){
-        let pageUrl;
-        if(pageRef[0]==='@') pageUrl = BASE+'/nkamsk/sch15/nkamsk/sch15/'+pageRef.slice(1);
-        else pageUrl = BASE+'/nkamsk/sch15/'+pageRef;
-        pageBtn = `<a class="lnk ghost" href="${pageUrl}" target="_blank" rel="noopener">Официальная страница</a>`;
-      }
-      return `<div class="drow">
-        ${fico(file)}
-        <span class="nm">${name}</span>
-        <span class="acts">${fileBtn}${pageBtn}</span>
-      </div>`;
-    }).join('')}
-  </div>`).join('');
+function docRowHTML(it,g){
+  if(typeof it==='string'){
+    return `<div class="drow ref"><span class="fico www">•</span><span class="nm">${it}</span><span class="acts"><span class="badge n">справочно</span></span></div>`;
+  }
+  const name=it[0], file=it[1]||'', page=it[2]||'';
+  const hasFile=file.length>0;
+  const isExt=/^https?:/.test(file);
+  const fileBtn=hasFile?`<a class="lnk" href="${U(file)}" target="_blank" rel="noopener">${isExt?'Открыть':'Файл'} ↗</a>`:'';
+  const pageRef=page||g.src;
+  let pageUrl='';
+  if(pageRef){pageUrl = pageRef[0]==='@' ? BASE+'/nkamsk/sch15/nkamsk/sch15/'+pageRef.slice(1) : BASE+'/nkamsk/sch15/'+pageRef;}
+  const pageBtn=pageUrl?`<a class="lnk ghost" href="${pageUrl}" target="_blank" rel="noopener">Официальная страница</a>`:'';
+  return `<div class="drow">${fico(file)}<span class="nm">${name}</span><span class="acts">${fileBtn}${pageBtn}</span></div>`;
+}
+let dQuery='';
+function renderDocs(){
+  const q=dQuery;
+  let total=0;
+  const html=DOCS.map(g=>{
+    const items=g.items.filter(it=>{
+      if(!q)return true;
+      const name=typeof it==='string'?it:it[0];
+      const file=typeof it==='string'?'':(it[1]||'');
+      return (name+' '+file).toLowerCase().includes(q);
+    });
+    if(!items.length)return '';
+    total+=items.length;
+    return `<div class="card dgroup rv in"><h3>${g.t}</h3><div class="gn">${items.length} позиций · <a href="${BASE}/nkamsk/sch15/${g.src}" target="_blank" rel="noopener">весь раздел на портале ↗</a></div>${items.map(it=>docRowHTML(it,g)).join('')}</div>`;
+  }).join('');
+  $('#dcount').textContent=q?('Найдено: '+total):'';
+  $('#docsbox').innerHTML=html||'<p class="muted">Ничего не найдено — попробуйте другой запрос.</p>';
+}
+$('#dsearch').addEventListener('input',e=>{dQuery=e.target.value.toLowerCase().trim();renderDocs();});
+renderDocs();
 
 const GAZ=[['Выпуск №1','газета №1.pdf'],['Выпуск №2','газета №2 полная версия в печать.pdf'],['Выпуск №3 — новогодний','газета №3 Новогодний выпуск.pdf'],['Выпуск №4','газета №4 полная версия_.pdf'],['Выпуск №5 (2025)','газета №1 2025 на сайт.pdf'],['Выпуск №2 (2026) — неделя русского языка','Газета № 2 Неделя русского языка_organized (2) (1).pdf'],['Выпуск №3 (2026)','газета №3 2026_removed.pdf']];
 $('#gazeta').innerHTML=GAZ.map(g=>`<li><a data-u="${g[1]}">${g[0]} (PDF)</a></li>`).join('');
@@ -1084,8 +1096,9 @@ $('#chkBtn').addEventListener('click',()=>{
     const p=document.createElement('p');p.style.cssText='font-size:13px;margin-top:12px';
     p.innerHTML='<b style="color:'+(missing.length?'var(--gold)':'var(--green)')+'">Педагоги: '+ok+' из '+list.length+'</b> · фото школы: '+(schoolOk?'✓ доступно':'✗ нет доступа');
     res.appendChild(p);res.appendChild(grid);
-    if(missing.length){const m=document.createElement('p');m.style.cssText='font-size:12.5px;color:var(--muted);margin-top:10px';m.textContent='Нет файлов: '+missing.join(', ');res.appendChild(m);}
-    else{const m=document.createElement('p');m.style.cssText='font-size:12.5px;color:var(--green);margin-top:10px';m.textContent='Все фото педагогов на месте ✓';res.appendChild(m);}
+    const m=document.createElement('p');m.style.cssText='font-size:12.5px;margin-top:10px;color:'+(missing.length?'var(--muted)':'var(--green)');
+    m.textContent=missing.length?('Нет файлов: '+missing.join(', ')):'Все фото педагогов на месте ✓';
+    res.appendChild(m);
   }
   list.forEach(t=>{
     const cell=document.createElement('div');cell.className='it';cell.title=t.n;
